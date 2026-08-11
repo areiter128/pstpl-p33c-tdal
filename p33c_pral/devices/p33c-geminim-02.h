@@ -34,6 +34,11 @@ static const P33C_GPIO_t PIN_RA0 = {
     .Properties.PGA          = -1,                      ///< (not available)
     .Properties.PG           = -1,                      ///< (not available)
     .Properties.SPI          = -1,                      ///< (not available)
+    #ifdef ANSELA
+    .Objects.PORT            = (P33C_PORT_INSTANCE_t*)&ANSELA, ///< Pointer to GPIO Port instance data object of this device pin
+    #else
+    .Objects.PORT            = NULL,                    ///< (not available)
+    #endif
     #ifdef DAC1CONL
     .Objects.DAC             = (P33C_DAC_INSTANCE_t*)&DAC1CONL, ///< Pointer to DAC/Comparator instance data object available at this device pin
     #else
@@ -89,6 +94,11 @@ static const P33C_GPIO_t PIN_RA1 = {
     .Properties.PGA          = -1,                      ///< (not available)
     .Properties.PG           = -1,                      ///< (not available)
     .Properties.SPI          = -1,                      ///< (not available)
+    #ifdef ANSELA
+    .Objects.PORT            = (P33C_PORT_INSTANCE_t*)&ANSELA, ///< Pointer to GPIO Port instance data object of this device pin
+    #else
+    .Objects.PORT            = NULL,                    ///< (not available)
+    #endif
     #if (P33C_DAC_COUNT > 0)
     .Objects.DAC             = NULL,                    ///< Pointer to DAC/Comparator instance data object available at this device pin
     #endif
@@ -142,6 +152,11 @@ static const P33C_GPIO_t PIN_RA2 = {
     .Properties.PGA          = -1,                      ///< (not available)
     .Properties.PG           = -1,                      ///< (not available)
     .Properties.SPI          = -1,                      ///< (not available)
+    #ifdef ANSELA
+    .Objects.PORT            = (P33C_PORT_INSTANCE_t*)&ANSELA, ///< Pointer to GPIO Port instance data object of this device pin
+    #else
+    .Objects.PORT            = NULL,                    ///< (not available)
+    #endif
     #if (P33C_DAC_COUNT > 0)
     .Objects.DAC             = NULL,                    ///< Pointer to DAC/Comparator instance data object available at this device pin
     #endif
@@ -195,6 +210,11 @@ static const P33C_GPIO_t PIN_RA3 = {
     .Properties.PGA          = -1,                      ///< (not available)
     .Properties.PG           = -1,                      ///< (not available)
     .Properties.SPI          = -1,                      ///< (not available)
+    #ifdef ANSELA
+    .Objects.PORT            = (P33C_PORT_INSTANCE_t*)&ANSELA, ///< Pointer to GPIO Port instance data object of this device pin
+    #else
+    .Objects.PORT            = NULL,                    ///< (not available)
+    #endif
     #if (P33C_DAC_COUNT > 0)
     .Objects.DAC             = NULL,                    ///< Pointer to DAC/Comparator instance data object available at this device pin
     #endif
@@ -248,6 +268,11 @@ static const P33C_GPIO_t PIN_RA4 = {
     .Properties.PGA          = -1,                      ///< (not available)
     .Properties.PG           = -1,                      ///< (not available)
     .Properties.SPI          = -1,                      ///< (not available)
+    #ifdef ANSELA
+    .Objects.PORT            = (P33C_PORT_INSTANCE_t*)&ANSELA, ///< Pointer to GPIO Port instance data object of this device pin
+    #else
+    .Objects.PORT            = NULL,                    ///< (not available)
+    #endif
     #if (P33C_DAC_COUNT > 0)
     .Objects.DAC             = NULL,                    ///< Pointer to DAC/Comparator instance data object available at this device pin
     #endif
@@ -301,6 +326,11 @@ static const P33C_GPIO_t PIN_RB0 = {
     .Properties.PGA          = -1,                      ///< (not available)
     .Properties.PG           = -1,                      ///< (not available)
     .Properties.SPI          = -1,                      ///< (not available)
+    #ifdef ANSELB
+    .Objects.PORT            = (P33C_PORT_INSTANCE_t*)&ANSELB, ///< Pointer to GPIO Port instance data object of this device pin
+    #else
+    .Objects.PORT            = NULL,                    ///< (not available)
+    #endif
     #if (P33C_DAC_COUNT > 0)
     .Objects.DAC             = NULL,                    ///< Pointer to DAC/Comparator instance data object available at this device pin
     #endif
@@ -354,6 +384,11 @@ static const P33C_GPIO_t PIN_RB1 = {
     .Properties.PGA          = -1,                      ///< (not available)
     .Properties.PG           = -1,                      ///< (not available)
     .Properties.SPI          = -1,                      ///< (not available)
+    #ifdef ANSELB
+    .Objects.PORT            = (P33C_PORT_INSTANCE_t*)&ANSELB, ///< Pointer to GPIO Port instance data object of this device pin
+    #else
+    .Objects.PORT            = NULL,                    ///< (not available)
+    #endif
     #if (P33C_DAC_COUNT > 0)
     .Objects.DAC             = NULL,                    ///< Pointer to DAC/Comparator instance data object available at this device pin
     #endif
@@ -407,6 +442,11 @@ static const P33C_GPIO_t PIN_RB2 = {
     .Properties.PGA          = -1,                      ///< (not available)
     .Properties.PG           = -1,                      ///< (not available)
     .Properties.SPI          = -1,                      ///< (not available)
+    #ifdef ANSELB
+    .Objects.PORT            = (P33C_PORT_INSTANCE_t*)&ANSELB, ///< Pointer to GPIO Port instance data object of this device pin
+    #else
+    .Objects.PORT            = NULL,                    ///< (not available)
+    #endif
     #ifdef DAC1CONL
     .Objects.DAC             = (P33C_DAC_INSTANCE_t*)&DAC1CONL, ///< Pointer to DAC/Comparator instance data object available at this device pin
     #else
@@ -462,6 +502,11 @@ static const P33C_GPIO_t PIN_RB3 = {
     .Properties.PGA          = -1,                      ///< (not available)
     .Properties.PG           = -1,                      ///< (not available)
     .Properties.SPI          = -1,                      ///< (not available)
+    #ifdef ANSELB
+    .Objects.PORT            = (P33C_PORT_INSTANCE_t*)&ANSELB, ///< Pointer to GPIO Port instance data object of this device pin
+    #else
+    .Objects.PORT            = NULL,                    ///< (not available)
+    #endif
     #if (P33C_DAC_COUNT > 0)
     .Objects.DAC             = NULL,                    ///< Pointer to DAC/Comparator instance data object available at this device pin
     #endif
@@ -515,6 +560,11 @@ static const P33C_GPIO_t PIN_RB4 = {
     .Properties.PGA          = -1,                      ///< (not available)
     .Properties.PG           = -1,                      ///< (not available)
     .Properties.SPI          = -1,                      ///< (not available)
+    #ifdef ANSELB
+    .Objects.PORT            = (P33C_PORT_INSTANCE_t*)&ANSELB, ///< Pointer to GPIO Port instance data object of this device pin
+    #else
+    .Objects.PORT            = NULL,                    ///< (not available)
+    #endif
     #if (P33C_DAC_COUNT > 0)
     .Objects.DAC             = NULL,                    ///< Pointer to DAC/Comparator instance data object available at this device pin
     #endif
@@ -568,6 +618,11 @@ static const P33C_GPIO_t PIN_RB5 = {
     .Properties.PGA          = -1,                      ///< (not available)
     .Properties.PG           = -1,                      ///< (not available)
     .Properties.SPI          = -1,                      ///< (not available)
+    #ifdef ANSELB
+    .Objects.PORT            = (P33C_PORT_INSTANCE_t*)&ANSELB, ///< Pointer to GPIO Port instance data object of this device pin
+    #else
+    .Objects.PORT            = NULL,                    ///< (not available)
+    #endif
     #if (P33C_DAC_COUNT > 0)
     .Objects.DAC             = NULL,                    ///< Pointer to DAC/Comparator instance data object available at this device pin
     #endif
@@ -623,6 +678,11 @@ static const P33C_GPIO_t PIN_RB6 = {
     .Properties.PGA          = -1,                      ///< (not available)
     .Properties.PG           = -1,                      ///< (not available)
     .Properties.SPI          = -1,                      ///< (not available)
+    #ifdef ANSELB
+    .Objects.PORT            = (P33C_PORT_INSTANCE_t*)&ANSELB, ///< Pointer to GPIO Port instance data object of this device pin
+    #else
+    .Objects.PORT            = NULL,                    ///< (not available)
+    #endif
     #if (P33C_DAC_COUNT > 0)
     .Objects.DAC             = NULL,                    ///< Pointer to DAC/Comparator instance data object available at this device pin
     #endif
@@ -678,6 +738,11 @@ static const P33C_GPIO_t PIN_RB7 = {
     .Properties.PGA          = -1,                      ///< (not available)
     .Properties.PG           = -1,                      ///< (not available)
     .Properties.SPI          = -1,                      ///< (not available)
+    #ifdef ANSELB
+    .Objects.PORT            = (P33C_PORT_INSTANCE_t*)&ANSELB, ///< Pointer to GPIO Port instance data object of this device pin
+    #else
+    .Objects.PORT            = NULL,                    ///< (not available)
+    #endif
     #if (P33C_DAC_COUNT > 0)
     .Objects.DAC             = NULL,                    ///< Pointer to DAC/Comparator instance data object available at this device pin
     #endif
@@ -731,6 +796,11 @@ static const P33C_GPIO_t PIN_RB8 = {
     .Properties.PGA          = -1,                      ///< (not available)
     .Properties.PG           = -1,                      ///< (not available)
     .Properties.SPI          = -1,                      ///< (not available)
+    #ifdef ANSELB
+    .Objects.PORT            = (P33C_PORT_INSTANCE_t*)&ANSELB, ///< Pointer to GPIO Port instance data object of this device pin
+    #else
+    .Objects.PORT            = NULL,                    ///< (not available)
+    #endif
     #if (P33C_DAC_COUNT > 0)
     .Objects.DAC             = NULL,                    ///< Pointer to DAC/Comparator instance data object available at this device pin
     #endif
@@ -786,6 +856,11 @@ static const P33C_GPIO_t PIN_RB9 = {
     .Properties.PGA          = -1,                      ///< (not available)
     .Properties.PG           = -1,                      ///< (not available)
     .Properties.SPI          = -1,                      ///< (not available)
+    #ifdef ANSELB
+    .Objects.PORT            = (P33C_PORT_INSTANCE_t*)&ANSELB, ///< Pointer to GPIO Port instance data object of this device pin
+    #else
+    .Objects.PORT            = NULL,                    ///< (not available)
+    #endif
     #if (P33C_DAC_COUNT > 0)
     .Objects.DAC             = NULL,                    ///< Pointer to DAC/Comparator instance data object available at this device pin
     #endif
@@ -841,6 +916,11 @@ static const P33C_GPIO_t PIN_RB10 = {
     .Properties.PGA          = -1,                      ///< (not available)
     .Properties.PG           = 3,                       ///< Index of PWM Generator peripheral instance available at this device pin, =-1 if not available
     .Properties.SPI          = -1,                      ///< (not available)
+    #ifdef ANSELB
+    .Objects.PORT            = (P33C_PORT_INSTANCE_t*)&ANSELB, ///< Pointer to GPIO Port instance data object of this device pin
+    #else
+    .Objects.PORT            = NULL,                    ///< (not available)
+    #endif
     #if (P33C_DAC_COUNT > 0)
     .Objects.DAC             = NULL,                    ///< Pointer to DAC/Comparator instance data object available at this device pin
     #endif
@@ -896,6 +976,11 @@ static const P33C_GPIO_t PIN_RB11 = {
     .Properties.PGA          = -1,                      ///< (not available)
     .Properties.PG           = 3,                       ///< Index of PWM Generator peripheral instance available at this device pin, =-1 if not available
     .Properties.SPI          = -1,                      ///< (not available)
+    #ifdef ANSELB
+    .Objects.PORT            = (P33C_PORT_INSTANCE_t*)&ANSELB, ///< Pointer to GPIO Port instance data object of this device pin
+    #else
+    .Objects.PORT            = NULL,                    ///< (not available)
+    #endif
     #if (P33C_DAC_COUNT > 0)
     .Objects.DAC             = NULL,                    ///< Pointer to DAC/Comparator instance data object available at this device pin
     #endif
@@ -951,6 +1036,11 @@ static const P33C_GPIO_t PIN_RB12 = {
     .Properties.PGA          = -1,                      ///< (not available)
     .Properties.PG           = 2,                       ///< Index of PWM Generator peripheral instance available at this device pin, =-1 if not available
     .Properties.SPI          = -1,                      ///< (not available)
+    #ifdef ANSELB
+    .Objects.PORT            = (P33C_PORT_INSTANCE_t*)&ANSELB, ///< Pointer to GPIO Port instance data object of this device pin
+    #else
+    .Objects.PORT            = NULL,                    ///< (not available)
+    #endif
     #if (P33C_DAC_COUNT > 0)
     .Objects.DAC             = NULL,                    ///< Pointer to DAC/Comparator instance data object available at this device pin
     #endif
@@ -1006,6 +1096,11 @@ static const P33C_GPIO_t PIN_RB13 = {
     .Properties.PGA          = -1,                      ///< (not available)
     .Properties.PG           = 2,                       ///< Index of PWM Generator peripheral instance available at this device pin, =-1 if not available
     .Properties.SPI          = -1,                      ///< (not available)
+    #ifdef ANSELB
+    .Objects.PORT            = (P33C_PORT_INSTANCE_t*)&ANSELB, ///< Pointer to GPIO Port instance data object of this device pin
+    #else
+    .Objects.PORT            = NULL,                    ///< (not available)
+    #endif
     #if (P33C_DAC_COUNT > 0)
     .Objects.DAC             = NULL,                    ///< Pointer to DAC/Comparator instance data object available at this device pin
     #endif
@@ -1061,6 +1156,11 @@ static const P33C_GPIO_t PIN_RB14 = {
     .Properties.PGA          = -1,                      ///< (not available)
     .Properties.PG           = 1,                       ///< Index of PWM Generator peripheral instance available at this device pin, =-1 if not available
     .Properties.SPI          = -1,                      ///< (not available)
+    #ifdef ANSELB
+    .Objects.PORT            = (P33C_PORT_INSTANCE_t*)&ANSELB, ///< Pointer to GPIO Port instance data object of this device pin
+    #else
+    .Objects.PORT            = NULL,                    ///< (not available)
+    #endif
     #if (P33C_DAC_COUNT > 0)
     .Objects.DAC             = NULL,                    ///< Pointer to DAC/Comparator instance data object available at this device pin
     #endif
@@ -1116,6 +1216,11 @@ static const P33C_GPIO_t PIN_RB15 = {
     .Properties.PGA          = -1,                      ///< (not available)
     .Properties.PG           = 1,                       ///< Index of PWM Generator peripheral instance available at this device pin, =-1 if not available
     .Properties.SPI          = -1,                      ///< (not available)
+    #ifdef ANSELB
+    .Objects.PORT            = (P33C_PORT_INSTANCE_t*)&ANSELB, ///< Pointer to GPIO Port instance data object of this device pin
+    #else
+    .Objects.PORT            = NULL,                    ///< (not available)
+    #endif
     #if (P33C_DAC_COUNT > 0)
     .Objects.DAC             = NULL,                    ///< Pointer to DAC/Comparator instance data object available at this device pin
     #endif

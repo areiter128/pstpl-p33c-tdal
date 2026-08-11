@@ -45,6 +45,7 @@
 #include "p33c_pga-d.h" // include PGA register abstraction module header file
 #include "p33c_pwm-d.h" // include PWM register abstraction module header file
 #include "p33c_spi-d.h" // include SPI register abstraction module header file
+#include "p33c_port-d.h" // include GPIO Port register abstraction module header file
 
 /***********************************************************************************
  * @ingroup p33c-pral-gpio-class-properties
@@ -122,21 +123,22 @@ typedef struct P33C_GPIO_METHODS_s P33C_GPIO_METHODS_t;
  **********************************************************************************/
 struct P33C_GPIO_OBJECTS_s 
 {
-    P33C_ADCAN_INSTANCE_t* ADCAN;   ///< Pointer to ADC Input Instance
-    P33C_DAC_INSTANCE_t*   DAC;     ///< Pointer to Digital-to-Analog Converter Instance
-    P33C_I2C_INSTANCE_t*   I2C;     ///< Pointer to I2C Instance
+    P33C_PORT_INSTANCE_t*   PORT;   ///< Pointer to GPIO Port Instance
+    P33C_ADCAN_INSTANCE_t*  ADCAN;  ///< Pointer to ADC Input Instance
+    P33C_DAC_INSTANCE_t*    DAC;    ///< Pointer to Digital-to-Analog Converter Instance
+    P33C_I2C_INSTANCE_t*    I2C;    ///< Pointer to I2C Instance
     #if (P33C_OPA_COUNT > 0)        ///< If device has general purpose op-amps
-    P33C_OPA_INSTANCE_t*   OPA;     ///< Pointer to Operational Amplifier Instance
+    P33C_OPA_INSTANCE_t*    OPA;    ///< Pointer to Operational Amplifier Instance
     #else
-    uint16_t*              OPA;     ///< Peripheral type not available
+    uint16_t*               OPA;    ///< Peripheral type not available
     #endif
     #if (P33C_PGA_COUNT > 0)        ///< If device has programmable gain amplifiers
-    P33C_PGA_INSTANCE_t*   PGA;     ///< Pointer to Programmable Gain Amplifier Instance
+    P33C_PGA_INSTANCE_t*    PGA;    ///< Pointer to Programmable Gain Amplifier Instance
     #else
-    uint16_t*              PGA;     ///< Peripheral type not available
+    uint16_t*               PGA;    ///< Peripheral type not available
     #endif
-    P33C_PWM_INSTANCE_t*   PG;      ///< Pointer to High-Speed PWM Generator Instance
-    P33C_SPI_INSTANCE_t*   SPI;     ///< Pointer to SPI Instance
+    P33C_PWM_INSTANCE_t*    PG;     ///< Pointer to High-Speed PWM Generator Instance
+    P33C_SPI_INSTANCE_t*    SPI;    ///< Pointer to SPI Instance
 };
 typedef struct P33C_GPIO_OBJECTS_s P33C_GPIO_OBJECTS_t;
 
