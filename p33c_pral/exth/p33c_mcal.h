@@ -35,7 +35,7 @@
 #include <stdbool.h> // include standard boolean data types
 #include <stddef.h> // include standard definition data types
 #include <math.h> // include standard math functions library
-
+#include <libpic30.h> // include the dsPIC30 library for delay funcitons
 
 // **************************************************************************************************
 // * @ingroup device-abstraction-settings
@@ -54,8 +54,8 @@
 
 #define CPU_FREQUENCY           (float)100000000.0  ///< CPU frequency in [Hz]
 #define AUX_FREQUENCY           (float)500000000.0  ///< Auxiliary PLL frequency in [Hz]
-//
-///*********************************************************************************
+
+// *********************************************************************************
 // * @ingroup device-abstraction-settings
 // * @def     FOSC_FREQUENCY
 // * @brief   Macro selecting the main clock frequency value based on user selection of oscillator type
@@ -68,6 +68,24 @@
 #else
   #define FOSC_FREQUENCY        FRCC_FREQUENCY      ///< Main Oscillator frequency in [Hz]
 #endif 
+
+// *********************************************************************************
+// * @ingroup device-abstraction-settings
+// * @def     __delay_ns
+// * @def     __delay_us
+// * @def     __delay_ms
+// * @brief   Macro providing CPU-stalling delay functions based on the main clock frequency value
+// * @details
+// *  Provides nano-, micro and millisecond delay funcitons based on the main 
+// *  clock frequency value declared in this header file.  
+// **********************************************************************************/
+
+#define __delay_ns(d) \
+  { __delay32( (unsigned long) (((unsigned long long) d)*(CPU_FREQUENCY)/1000000000ULL)); }
+#define __delay_us(d) \
+  { __delay32( (unsigned long) (((unsigned long long) d)*(CPU_FREQUENCY)/1000000ULL)); }
+#define __delay_ms(d) \
+  { __delay32( (unsigned long) (((unsigned long long) d)*(CPU_FREQUENCY)/1000ULL)); }
 
 // ADC Reference and Resolution Settings    
 #define ADC_REFERENCE           (float)3.300 ///< ADC reference voltage in [V]
