@@ -47,6 +47,31 @@
  *  - identification/ignoring of device family
  *  - identification/ignoring of device pin count
  *  - identification/ignoring of memory size
+ *
+ *  <b><u>Memory size macros</u></b><br>
+ *  Each device block additionally declares its on-chip memory sizes in kB:
+ *
+ *  - P33C_FLASH_SIZE_KB : Program Flash memory size in kB. For single-core (CK)
+ *    devices and the main core (M) of dual-core (CH) devices this value is
+ *    derived directly from the device part number. Where one selector block
+ *    covers several Flash variants, a nested \#if picks the correct value.
+ *  - P33C_RAM_SIZE_KB   : Data RAM size in kB. This value is NOT encoded in the
+ *    part number; it is taken from the device datasheet.
+ *
+ *  RAM (and secondary-core memory) values are taken from the device datasheets
+ *  and are populated for all supported families:
+ *    - Ara         (DS70005363E)
+ *    - Sagitta     (DS70005349)
+ *    - Sagitta+    (DS70005452)
+ *    - Octans+     (DS70005501)
+ *    - Sagitta++   (DS70005496)
+ *    - Gemini      (DS70005319)
+ *    - Sagittarius (DS70005371)
+ *
+ *  Note: For the secondary core (S1) of dual-core (CH) devices the program
+ *  memory is PRAM (there is no Flash); P33C_FLASH_SIZE_KB therefore reports the
+ *  PRAM size. Neither PRAM nor RAM is encoded in the part number, so both are
+ *  taken from the datasheet.
  * 
  * <b><u>Example</u></b><br>
  *  MPLAB X allows to identify selected target devices by using macros
@@ -92,6 +117,15 @@
     #define __P33SMPS_GEMINIM__         // Device family name with MAIN core extension 
     #define __P33SMPS_PINCOUNT__        28U // Number of device pins
 
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CH64MP202__)
+        #define P33C_FLASH_SIZE_KB      64U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        16U  // Data RAM size in kB
+    #elif defined (__dsPIC33CH128MP202__)
+        #define P33C_FLASH_SIZE_KB      128U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        16U  // Data RAM size in kB
+    #endif
+
     #define P33C_UART_COUNT             2U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
     #define P33C_SENT_COUNT             2U  // Number of SENT modules
@@ -127,6 +161,9 @@
     #define __P33SMPS_GEMINI__          // Device family name
     #define __P33SMPS_GEMINIS__         // Device family name with SECONDARY core extension 
     #define __P33SMPS_PINCOUNT__        28U // Number of device pins
+
+    #define P33C_FLASH_SIZE_KB          24U  // Secondary-core program memory (PRAM) size in kB - no Flash on secondary core
+    #define P33C_RAM_SIZE_KB            4U  // Secondary-core Data RAM size in kB
 
     #define P33C_UART_COUNT             1U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
@@ -164,6 +201,15 @@
     #define __P33SMPS_GEMINIM__         // Device family name with MAIN core extension 
     #define __P33SMPS_PINCOUNT__        36U // Number of device pins
 
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CH64MP203__)
+        #define P33C_FLASH_SIZE_KB      64U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        16U  // Data RAM size in kB
+    #elif defined (__dsPIC33CH128MP203__)
+        #define P33C_FLASH_SIZE_KB      128U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        16U  // Data RAM size in kB
+    #endif
+
     #define P33C_UART_COUNT             2U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
     #define P33C_SENT_COUNT             2U  // Number of SENT modules
@@ -199,6 +245,9 @@
     #define __P33SMPS_GEMINI__          // Device family name
     #define __P33SMPS_GEMINIS__         // Device family name with SECONDARY core extension 
     #define __P33SMPS_PINCOUNT__        36U // Number of device pins
+
+    #define P33C_FLASH_SIZE_KB          24U  // Secondary-core program memory (PRAM) size in kB - no Flash on secondary core
+    #define P33C_RAM_SIZE_KB            4U  // Secondary-core Data RAM size in kB
 
     #define P33C_UART_COUNT             1U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
@@ -236,6 +285,15 @@
     #define __P33SMPS_GEMINIM__         // Device family name with MAIN core extension 
     #define __P33SMPS_PINCOUNT__        48U // Number of device pins
 
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CH64MP205__)
+        #define P33C_FLASH_SIZE_KB      64U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        16U  // Data RAM size in kB
+    #elif defined (__dsPIC33CH128MP205__)
+        #define P33C_FLASH_SIZE_KB      128U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        16U  // Data RAM size in kB
+    #endif
+
     #define P33C_UART_COUNT             2U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
     #define P33C_SENT_COUNT             2U  // Number of SENT modules
@@ -271,6 +329,9 @@
     #define __P33SMPS_GEMINI__          // Device family name
     #define __P33SMPS_GEMINIS__         // Device family name with SECONDARY core extension 
     #define __P33SMPS_PINCOUNT__        48U // Number of device pins
+
+    #define P33C_FLASH_SIZE_KB          24U  // Secondary-core program memory (PRAM) size in kB - no Flash on secondary core
+    #define P33C_RAM_SIZE_KB            4U  // Secondary-core Data RAM size in kB
 
     #define P33C_UART_COUNT             1U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
@@ -308,6 +369,15 @@
     #define __P33SMPS_GEMINIM__         // Device family name with MAIN core extension 
     #define __P33SMPS_PINCOUNT__        64U // Number of device pins
 
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CH64MP206__)
+        #define P33C_FLASH_SIZE_KB      64U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        16U  // Data RAM size in kB
+    #elif defined (__dsPIC33CH128MP206__)
+        #define P33C_FLASH_SIZE_KB      128U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        16U  // Data RAM size in kB
+    #endif
+
     #define P33C_UART_COUNT             2U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
     #define P33C_SENT_COUNT             2U  // Number of SENT modules
@@ -343,6 +413,9 @@
     #define __P33SMPS_GEMINI__          // Device family name
     #define __P33SMPS_GEMINIS__         // Device family name with SECONDARY core extension 
     #define __P33SMPS_PINCOUNT__        64U // Number of device pins
+
+    #define P33C_FLASH_SIZE_KB          24U  // Secondary-core program memory (PRAM) size in kB - no Flash on secondary core
+    #define P33C_RAM_SIZE_KB            4U  // Secondary-core Data RAM size in kB
 
     #define P33C_UART_COUNT             1U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
@@ -380,6 +453,15 @@
     #define __P33SMPS_GEMINIM__         // Device family name with MAIN core extension 
     #define __P33SMPS_PINCOUNT__        80U // Number of device pins
 
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CH64MP208__)
+        #define P33C_FLASH_SIZE_KB      64U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        16U  // Data RAM size in kB
+    #elif defined (__dsPIC33CH128MP208__)
+        #define P33C_FLASH_SIZE_KB      128U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        16U  // Data RAM size in kB
+    #endif
+
     #define P33C_UART_COUNT             2U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
     #define P33C_SENT_COUNT             2U  // Number of SENT modules
@@ -415,6 +497,9 @@
     #define __P33SMPS_GEMINI__          // Device family name
     #define __P33SMPS_GEMINIS__         // Device family name with SECONDARY core extension 
     #define __P33SMPS_PINCOUNT__        80U // Number of device pins
+
+    #define P33C_FLASH_SIZE_KB          24U  // Secondary-core program memory (PRAM) size in kB - no Flash on secondary core
+    #define P33C_RAM_SIZE_KB            4U  // Secondary-core Data RAM size in kB
 
     #define P33C_UART_COUNT             1U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
@@ -456,6 +541,15 @@
     #define __P33SMPS_GEMINIM__         // Device family name with MAIN core extension 
     #define __P33SMPS_PINCOUNT__        28U // Number of device pins
 
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CH64MP502__)
+        #define P33C_FLASH_SIZE_KB      64U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        16U  // Data RAM size in kB
+    #elif defined (__dsPIC33CH128MP502__)
+        #define P33C_FLASH_SIZE_KB      128U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        16U  // Data RAM size in kB
+    #endif
+
     #define P33C_UART_COUNT             2U  // Number of UART modules
     #define P33C_CANFD_COUNT            1U  // Number of CAN FD modules
     #define P33C_SENT_COUNT             2U  // Number of SENT modules
@@ -491,6 +585,9 @@
     #define __P33SMPS_GEMINI__          // Device family name
     #define __P33SMPS_GEMINIS__         // Device family name with SECONDARY core extension 
     #define __P33SMPS_PINCOUNT__        28U // Number of device pins
+
+    #define P33C_FLASH_SIZE_KB          24U  // Secondary-core program memory (PRAM) size in kB - no Flash on secondary core
+    #define P33C_RAM_SIZE_KB            4U  // Secondary-core Data RAM size in kB
 
     #define P33C_UART_COUNT             1U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
@@ -528,6 +625,15 @@
     #define __P33SMPS_GEMINIM__         // Device family name with MAIN core extension 
     #define __P33SMPS_PINCOUNT__        36U // Number of device pins
 
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CH64MP503__)
+        #define P33C_FLASH_SIZE_KB      64U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        16U  // Data RAM size in kB
+    #elif defined (__dsPIC33CH128MP503__)
+        #define P33C_FLASH_SIZE_KB      128U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        16U  // Data RAM size in kB
+    #endif
+
     #define P33C_UART_COUNT             2U  // Number of UART modules
     #define P33C_CANFD_COUNT            1U  // Number of CAN FD modules
     #define P33C_SENT_COUNT             2U  // Number of SENT modules
@@ -563,6 +669,9 @@
     #define __P33SMPS_GEMINI__          // Device family name
     #define __P33SMPS_GEMINIS__         // Device family name with SECONDARY core extension 
     #define __P33SMPS_PINCOUNT__        36U // Number of device pins
+
+    #define P33C_FLASH_SIZE_KB          24U  // Secondary-core program memory (PRAM) size in kB - no Flash on secondary core
+    #define P33C_RAM_SIZE_KB            4U  // Secondary-core Data RAM size in kB
 
     #define P33C_UART_COUNT             1U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
@@ -600,6 +709,15 @@
     #define __P33SMPS_GEMINIM__         // Device family name with MAIN core extension 
     #define __P33SMPS_PINCOUNT__        48U // Number of device pins
 
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CH64MP505__)
+        #define P33C_FLASH_SIZE_KB      64U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        16U  // Data RAM size in kB
+    #elif defined (__dsPIC33CH128MP505__)
+        #define P33C_FLASH_SIZE_KB      128U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        16U  // Data RAM size in kB
+    #endif
+
     #define P33C_UART_COUNT             2U  // Number of UART modules
     #define P33C_CANFD_COUNT            1U  // Number of CAN FD modules
     #define P33C_SENT_COUNT             2U  // Number of SENT modules
@@ -635,6 +753,9 @@
     #define __P33SMPS_GEMINI__          // Device family name
     #define __P33SMPS_GEMINIS__         // Device family name with SECONDARY core extension 
     #define __P33SMPS_PINCOUNT__        48U // Number of device pins
+
+    #define P33C_FLASH_SIZE_KB          24U  // Secondary-core program memory (PRAM) size in kB - no Flash on secondary core
+    #define P33C_RAM_SIZE_KB            4U  // Secondary-core Data RAM size in kB
 
     #define P33C_UART_COUNT             1U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
@@ -672,6 +793,15 @@
     #define __P33SMPS_GEMINIM__         // Device family name with MAIN core extension 
     #define __P33SMPS_PINCOUNT__        64U // Number of device pins
 
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CH64MP506__)
+        #define P33C_FLASH_SIZE_KB      64U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        16U  // Data RAM size in kB
+    #elif defined (__dsPIC33CH128MP506__)
+        #define P33C_FLASH_SIZE_KB      128U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        16U  // Data RAM size in kB
+    #endif
+
     #define P33C_UART_COUNT             2U  // Number of UART modules
     #define P33C_CANFD_COUNT            1U  // Number of CAN FD modules
     #define P33C_SENT_COUNT             2U  // Number of SENT modules
@@ -707,6 +837,9 @@
     #define __P33SMPS_GEMINI__          // Device family name
     #define __P33SMPS_GEMINIS__         // Device family name with SECONDARY core extension 
     #define __P33SMPS_PINCOUNT__        64U // Number of device pins
+
+    #define P33C_FLASH_SIZE_KB          24U  // Secondary-core program memory (PRAM) size in kB - no Flash on secondary core
+    #define P33C_RAM_SIZE_KB            4U  // Secondary-core Data RAM size in kB
 
     #define P33C_UART_COUNT             1U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
@@ -744,6 +877,15 @@
     #define __P33SMPS_GEMINIM__         // Device family name with MAIN core extension 
     #define __P33SMPS_PINCOUNT__        80U // Number of device pins
 
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CH64MP508__)
+        #define P33C_FLASH_SIZE_KB      64U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        16U  // Data RAM size in kB
+    #elif defined (__dsPIC33CH128MP508__)
+        #define P33C_FLASH_SIZE_KB      128U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        16U  // Data RAM size in kB
+    #endif
+
     #define P33C_UART_COUNT             2U  // Number of UART modules
     #define P33C_CANFD_COUNT            1U  // Number of CAN FD modules
     #define P33C_SENT_COUNT             2U  // Number of SENT modules
@@ -779,6 +921,9 @@
     #define __P33SMPS_GEMINI__          // Device family name
     #define __P33SMPS_GEMINIS__         // Device family name with SECONDARY core extension 
     #define __P33SMPS_PINCOUNT__        80U // Number of device pins
+
+    #define P33C_FLASH_SIZE_KB          24U  // Secondary-core program memory (PRAM) size in kB - no Flash on secondary core
+    #define P33C_RAM_SIZE_KB            4U  // Secondary-core Data RAM size in kB
 
     #define P33C_UART_COUNT             1U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
@@ -822,6 +967,15 @@
     #define __P33SMPS_SAGITTARIUSM__    // Device family name with MAIN core extension 
     #define __P33SMPS_PINCOUNT__        48U // Number of device pins
 
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CH256MP205__)
+        #define P33C_FLASH_SIZE_KB      256U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        32U  // Data RAM size in kB
+    #elif defined (__dsPIC33CH512MP205__)
+        #define P33C_FLASH_SIZE_KB      512U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        48U  // Data RAM size in kB
+    #endif
+
     #define P33C_UART_COUNT             2U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
     #define P33C_SENT_COUNT             2U  // Number of SENT modules
@@ -859,6 +1013,9 @@
     #define __P33SMPS_SAGITTARIUS__     // Device family name
     #define __P33SMPS_SAGITTARIUSS__    // Device family name with SECONDARY core extension 
     #define __P33SMPS_PINCOUNT__        48U // Number of device pins
+
+    #define P33C_FLASH_SIZE_KB          72U  // Secondary-core program memory (PRAM) size in kB - no Flash on secondary core
+    #define P33C_RAM_SIZE_KB            16U  // Secondary-core Data RAM size in kB
 
     #define P33C_UART_COUNT             1U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
@@ -898,6 +1055,15 @@
     #define __P33SMPS_SAGITTARIUSM__    // Device family name with MAIN core extension 
     #define __P33SMPS_PINCOUNT__        64U // Number of device pins
 
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CH256MP206__)
+        #define P33C_FLASH_SIZE_KB      256U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        32U  // Data RAM size in kB
+    #elif defined (__dsPIC33CH512MP206__)
+        #define P33C_FLASH_SIZE_KB      512U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        48U  // Data RAM size in kB
+    #endif
+
     #define P33C_UART_COUNT             2U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
     #define P33C_SENT_COUNT             2U  // Number of SENT modules
@@ -935,6 +1101,9 @@
     #define __P33SMPS_SAGITTARIUS__     // Device family name
     #define __P33SMPS_SAGITTARIUSS__    // Device family name with SECONDARY core extension 
     #define __P33SMPS_PINCOUNT__        64U // Number of device pins
+
+    #define P33C_FLASH_SIZE_KB          72U  // Secondary-core program memory (PRAM) size in kB - no Flash on secondary core
+    #define P33C_RAM_SIZE_KB            16U  // Secondary-core Data RAM size in kB
 
     #define P33C_UART_COUNT             1U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
@@ -974,6 +1143,15 @@
     #define __P33SMPS_SAGITTARIUSM__    // Device family name with MAIN core extension 
     #define __P33SMPS_PINCOUNT__        80U // Number of device pins
 
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CH256MP208__)
+        #define P33C_FLASH_SIZE_KB      256U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        32U  // Data RAM size in kB
+    #elif defined (__dsPIC33CH512MP208__)
+        #define P33C_FLASH_SIZE_KB      512U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        48U  // Data RAM size in kB
+    #endif
+
     #define P33C_UART_COUNT             2U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
     #define P33C_SENT_COUNT             2U  // Number of SENT modules
@@ -1011,6 +1189,9 @@
     #define __P33SMPS_SAGITTARIUS__     // Device family name
     #define __P33SMPS_SAGITTARIUSS__    // Device family name with SECONDARY core extension 
     #define __P33SMPS_PINCOUNT__        80U // Number of device pins
+
+    #define P33C_FLASH_SIZE_KB          72U  // Secondary-core program memory (PRAM) size in kB - no Flash on secondary core
+    #define P33C_RAM_SIZE_KB            16U  // Secondary-core Data RAM size in kB
 
     #define P33C_UART_COUNT             1U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
@@ -1054,6 +1235,15 @@
     #define __P33SMPS_SAGITTARIUSM__    // Device family name with MAIN core extension 
     #define __P33SMPS_PINCOUNT__        48U // Number of device pins
 
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CH256MP505__)
+        #define P33C_FLASH_SIZE_KB      256U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        32U  // Data RAM size in kB
+    #elif defined (__dsPIC33CH512MP505__)
+        #define P33C_FLASH_SIZE_KB      512U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        48U  // Data RAM size in kB
+    #endif
+
     #define P33C_UART_COUNT             2U  // Number of UART modules
     #define P33C_CANFD_COUNT            2U  // Number of CAN FD modules
     #define P33C_SENT_COUNT             2U  // Number of SENT modules
@@ -1091,6 +1281,9 @@
     #define __P33SMPS_SAGITTARIUS__     // Device family name
     #define __P33SMPS_SAGITTARIUSS__    // Device family name with SECONDARY core extension 
     #define __P33SMPS_PINCOUNT__        48U // Number of device pins
+
+    #define P33C_FLASH_SIZE_KB          72U  // Secondary-core program memory (PRAM) size in kB - no Flash on secondary core
+    #define P33C_RAM_SIZE_KB            16U  // Secondary-core Data RAM size in kB
 
     #define P33C_UART_COUNT             1U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
@@ -1130,6 +1323,15 @@
     #define __P33SMPS_SAGITTARIUSM__    // Device family name with MAIN core extension 
     #define __P33SMPS_PINCOUNT__        64U // Number of device pins
 
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CH256MP506__)
+        #define P33C_FLASH_SIZE_KB      256U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        32U  // Data RAM size in kB
+    #elif defined (__dsPIC33CH512MP506__)
+        #define P33C_FLASH_SIZE_KB      512U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        48U  // Data RAM size in kB
+    #endif
+
     #define P33C_UART_COUNT             2U  // Number of UART modules
     #define P33C_CANFD_COUNT            2U  // Number of CAN FD modules
     #define P33C_SENT_COUNT             2U  // Number of SENT modules
@@ -1167,6 +1369,9 @@
     #define __P33SMPS_SAGITTARIUS__     // Device family name
     #define __P33SMPS_SAGITTARIUSS__    // Device family name with SECONDARY core extension 
     #define __P33SMPS_PINCOUNT__        64U // Number of device pins
+
+    #define P33C_FLASH_SIZE_KB          72U  // Secondary-core program memory (PRAM) size in kB - no Flash on secondary core
+    #define P33C_RAM_SIZE_KB            16U  // Secondary-core Data RAM size in kB
 
     #define P33C_UART_COUNT             1U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
@@ -1206,6 +1411,15 @@
     #define __P33SMPS_SAGITTARIUSM__    // Device family name with MAIN core extension 
     #define __P33SMPS_PINCOUNT__        80U // Number of device pins
 
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CH256MP508__)
+        #define P33C_FLASH_SIZE_KB      256U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        32U  // Data RAM size in kB
+    #elif defined (__dsPIC33CH512MP508__)
+        #define P33C_FLASH_SIZE_KB      512U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        48U  // Data RAM size in kB
+    #endif
+
     #define P33C_UART_COUNT             2U  // Number of UART modules
     #define P33C_CANFD_COUNT            2U  // Number of CAN FD modules
     #define P33C_SENT_COUNT             2U  // Number of SENT modules
@@ -1243,6 +1457,9 @@
     #define __P33SMPS_SAGITTARIUS__     // Device family name
     #define __P33SMPS_SAGITTARIUSS__    // Device family name with SECONDARY core extension 
     #define __P33SMPS_PINCOUNT__        80U // Number of device pins
+
+    #define P33C_FLASH_SIZE_KB          72U  // Secondary-core program memory (PRAM) size in kB - no Flash on secondary core
+    #define P33C_RAM_SIZE_KB            16U  // Secondary-core Data RAM size in kB
 
     #define P33C_UART_COUNT             1U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
@@ -1282,6 +1499,15 @@
     #define __P33SMPS_ARA__             // Device family name
     #define __P33SMPS_PINCOUNT__        28U // Number of device pins
 
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CK32MP102__)
+        #define P33C_FLASH_SIZE_KB      32U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        8U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK64MP102__)
+        #define P33C_FLASH_SIZE_KB      64U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        8U  // Data RAM size in kB
+    #endif
+
     #define P33C_UART_COUNT             3U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
     #define P33C_SENT_COUNT             2U  // Number of SENT modules
@@ -1316,6 +1542,15 @@
     #define __P33SMPS_ARA__             // Device family name
     #define __P33SMPS_PINCOUNT__        36U // Number of device pins
 
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CK32MP103__)
+        #define P33C_FLASH_SIZE_KB      32U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        8U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK64MP103__)
+        #define P33C_FLASH_SIZE_KB      64U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        8U  // Data RAM size in kB
+    #endif
+
     #define P33C_UART_COUNT             3U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
     #define P33C_SENT_COUNT             2U  // Number of SENT modules
@@ -1349,6 +1584,15 @@
     #define __P33SMPS_CK105__           // Device family ID with peripheral set and pin-count code
     #define __P33SMPS_ARA__             // Device family name
     #define __P33SMPS_PINCOUNT__        48U // Number of device pins
+
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CK32MP105__)
+        #define P33C_FLASH_SIZE_KB      32U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        8U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK64MP105__)
+        #define P33C_FLASH_SIZE_KB      64U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        8U  // Data RAM size in kB
+    #endif
 
     #define P33C_UART_COUNT             3U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
@@ -1388,6 +1632,21 @@
     #define __P33SMPS_SAGITTA__         // Device family name
     #define __P33SMPS_PINCOUNT__        28U // Number of device pins
 
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CK32MP202__)
+        #define P33C_FLASH_SIZE_KB      32U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        8U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK64MP202__)
+        #define P33C_FLASH_SIZE_KB      64U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        8U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK128MP202__)
+        #define P33C_FLASH_SIZE_KB      128U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        16U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK256MP202__)
+        #define P33C_FLASH_SIZE_KB      256U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        24U  // Data RAM size in kB
+    #endif
+
     #define P33C_UART_COUNT             3U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
     #define P33C_SENT_COUNT             2U  // Number of SENT modules
@@ -1421,6 +1680,21 @@
     #define __P33SMPS_CK203__           // Device family ID with peripheral set and pin-count code
     #define __P33SMPS_SAGITTA__         // Device family name
     #define __P33SMPS_PINCOUNT__        36U // Number of device pins
+
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CK32MP203__)
+        #define P33C_FLASH_SIZE_KB      32U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        8U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK64MP203__)
+        #define P33C_FLASH_SIZE_KB      64U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        8U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK128MP203__)
+        #define P33C_FLASH_SIZE_KB      128U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        16U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK256MP203__)
+        #define P33C_FLASH_SIZE_KB      256U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        24U  // Data RAM size in kB
+    #endif
 
     #define P33C_UART_COUNT             3U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
@@ -1456,6 +1730,21 @@
     #define __P33SMPS_SAGITTA__         // Device family name
     #define __P33SMPS_PINCOUNT__        48U // Number of device pins
 
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CK32MP205__)
+        #define P33C_FLASH_SIZE_KB      32U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        8U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK64MP205__)
+        #define P33C_FLASH_SIZE_KB      64U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        8U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK128MP205__)
+        #define P33C_FLASH_SIZE_KB      128U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        16U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK256MP205__)
+        #define P33C_FLASH_SIZE_KB      256U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        24U  // Data RAM size in kB
+    #endif
+
     #define P33C_UART_COUNT             3U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
     #define P33C_SENT_COUNT             2U  // Number of SENT modules
@@ -1490,6 +1779,21 @@
     #define __P33SMPS_SAGITTA__         // Device family name
     #define __P33SMPS_PINCOUNT__        64U // Number of device pins
 
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CK32MP206__)
+        #define P33C_FLASH_SIZE_KB      32U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        8U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK64MP206__)
+        #define P33C_FLASH_SIZE_KB      64U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        8U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK128MP206__)
+        #define P33C_FLASH_SIZE_KB      128U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        16U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK256MP206__)
+        #define P33C_FLASH_SIZE_KB      256U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        24U  // Data RAM size in kB
+    #endif
+
     #define P33C_UART_COUNT             3U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
     #define P33C_SENT_COUNT             2U  // Number of SENT modules
@@ -1523,6 +1827,18 @@
     #define __P33SMPS_CK208__           // Device family ID with peripheral set and pin-count code
     #define __P33SMPS_SAGITTA__         // Device family name
     #define __P33SMPS_PINCOUNT__        80U // Number of device pins
+
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CK64MP208__)
+        #define P33C_FLASH_SIZE_KB      64U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        8U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK128MP208__)
+        #define P33C_FLASH_SIZE_KB      128U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        16U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK256MP208__)
+        #define P33C_FLASH_SIZE_KB      256U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        24U  // Data RAM size in kB
+    #endif
 
     #define P33C_UART_COUNT             3U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
@@ -1562,6 +1878,21 @@
     #define __P33SMPS_SAGITTA__         // Device family name
     #define __P33SMPS_PINCOUNT__        28U // Number of device pins
 
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CK32MP502__)
+        #define P33C_FLASH_SIZE_KB      32U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        8U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK64MP502__)
+        #define P33C_FLASH_SIZE_KB      64U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        8U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK128MP502__)
+        #define P33C_FLASH_SIZE_KB      128U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        16U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK256MP502__)
+        #define P33C_FLASH_SIZE_KB      256U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        24U  // Data RAM size in kB
+    #endif
+
     #define P33C_UART_COUNT             3U  // Number of UART modules
     #define P33C_CANFD_COUNT            1U  // Number of CAN FD modules
     #define P33C_SENT_COUNT             2U  // Number of SENT modules
@@ -1595,6 +1926,21 @@
     #define __P33SMPS_CK503__           // Device family ID with peripheral set and pin-count code
     #define __P33SMPS_SAGITTA__         // Device family name
     #define __P33SMPS_PINCOUNT__        36U // Number of device pins
+
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CK32MP503__)
+        #define P33C_FLASH_SIZE_KB      32U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        8U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK64MP503__)
+        #define P33C_FLASH_SIZE_KB      64U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        8U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK128MP503__)
+        #define P33C_FLASH_SIZE_KB      128U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        16U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK256MP503__)
+        #define P33C_FLASH_SIZE_KB      256U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        24U  // Data RAM size in kB
+    #endif
 
     #define P33C_UART_COUNT             3U  // Number of UART modules
     #define P33C_CANFD_COUNT            1U  // Number of CAN FD modules
@@ -1630,6 +1976,21 @@
     #define __P33SMPS_SAGITTA__         // Device family name
     #define __P33SMPS_PINCOUNT__        48U // Number of device pins
 
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CK32MP505__)
+        #define P33C_FLASH_SIZE_KB      32U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        8U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK64MP505__)
+        #define P33C_FLASH_SIZE_KB      64U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        8U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK128MP505__)
+        #define P33C_FLASH_SIZE_KB      128U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        16U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK256MP505__)
+        #define P33C_FLASH_SIZE_KB      256U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        24U  // Data RAM size in kB
+    #endif
+
     #define P33C_UART_COUNT             3U  // Number of UART modules
     #define P33C_CANFD_COUNT            1U  // Number of CAN FD modules
     #define P33C_SENT_COUNT             2U  // Number of SENT modules
@@ -1664,6 +2025,21 @@
     #define __P33SMPS_SAGITTA__         // Device family name
     #define __P33SMPS_PINCOUNT__        64U // Number of device pins
 
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CK32MP506__)
+        #define P33C_FLASH_SIZE_KB      32U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        8U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK64MP506__)
+        #define P33C_FLASH_SIZE_KB      64U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        8U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK128MP506__)
+        #define P33C_FLASH_SIZE_KB      128U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        16U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK256MP506__)
+        #define P33C_FLASH_SIZE_KB      256U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        24U  // Data RAM size in kB
+    #endif
+
     #define P33C_UART_COUNT             3U  // Number of UART modules
     #define P33C_CANFD_COUNT            1U  // Number of CAN FD modules
     #define P33C_SENT_COUNT             2U  // Number of SENT modules
@@ -1697,6 +2073,18 @@
     #define __P33SMPS_CK508__           // Device family ID with peripheral set and pin-count code
     #define __P33SMPS_SAGITTA__         // Device family name
     #define __P33SMPS_PINCOUNT__        80U // Number of device pins
+
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CK64MP508__)
+        #define P33C_FLASH_SIZE_KB      64U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        8U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK128MP508__)
+        #define P33C_FLASH_SIZE_KB      128U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        16U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK256MP508__)
+        #define P33C_FLASH_SIZE_KB      256U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        24U  // Data RAM size in kB
+    #endif
 
     #define P33C_UART_COUNT             3U  // Number of UART modules
     #define P33C_CANFD_COUNT            1U  // Number of CAN FD modules
@@ -1736,6 +2124,15 @@
     #define __P33SMPS_SAGITTAP__        // Device family name
     #define __P33SMPS_PINCOUNT__        48U // Number of device pins
 
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CK256MP305__)
+        #define P33C_FLASH_SIZE_KB      256U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        64U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK512MP305__)
+        #define P33C_FLASH_SIZE_KB      512U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        64U  // Data RAM size in kB
+    #endif
+
     #define P33C_UART_COUNT             3U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
     #define P33C_SENT_COUNT             2U  // Number of SENT modules
@@ -1770,6 +2167,15 @@
     #define __P33SMPS_SAGITTAP__        // Device family name
     #define __P33SMPS_PINCOUNT__        64U // Number of device pins
 
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CK256MP306__)
+        #define P33C_FLASH_SIZE_KB      256U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        64U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK512MP306__)
+        #define P33C_FLASH_SIZE_KB      512U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        64U  // Data RAM size in kB
+    #endif
+
     #define P33C_UART_COUNT             3U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
     #define P33C_SENT_COUNT             2U  // Number of SENT modules
@@ -1803,6 +2209,15 @@
     #define __P33SMPS_CK308__           // Device family ID with peripheral set and pin-count code
     #define __P33SMPS_SAGITTAP__        // Device family name
     #define __P33SMPS_PINCOUNT__        80U // Number of device pins
+
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CK256MP308__)
+        #define P33C_FLASH_SIZE_KB      256U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        64U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK512MP308__)
+        #define P33C_FLASH_SIZE_KB      512U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        64U  // Data RAM size in kB
+    #endif
 
     #define P33C_UART_COUNT             3U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
@@ -1842,6 +2257,15 @@
     #define __P33SMPS_SAGITTAP__        // Device family name
     #define __P33SMPS_PINCOUNT__        48U // Number of device pins
 
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CK256MP605__)
+        #define P33C_FLASH_SIZE_KB      256U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        64U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK512MP605__)
+        #define P33C_FLASH_SIZE_KB      512U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        64U  // Data RAM size in kB
+    #endif
+
     #define P33C_UART_COUNT             3U  // Number of UART modules
     #define P33C_CANFD_COUNT            2U  // Number of CAN FD modules
     #define P33C_SENT_COUNT             2U  // Number of SENT modules
@@ -1876,6 +2300,15 @@
     #define __P33SMPS_SAGITTAP__        // Device family name
     #define __P33SMPS_PINCOUNT__        64U // Number of device pins
 
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CK256MP606__)
+        #define P33C_FLASH_SIZE_KB      256U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        64U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK512MP606__)
+        #define P33C_FLASH_SIZE_KB      512U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        64U  // Data RAM size in kB
+    #endif
+
     #define P33C_UART_COUNT             3U  // Number of UART modules
     #define P33C_CANFD_COUNT            2U  // Number of CAN FD modules
     #define P33C_SENT_COUNT             2U  // Number of SENT modules
@@ -1909,6 +2342,15 @@
     #define __P33SMPS_CK608__           // Device family ID with peripheral set and pin-count code
     #define __P33SMPS_SAGITTAP__        // Device family name
     #define __P33SMPS_PINCOUNT__        80U // Number of device pins
+
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CK256MP608__)
+        #define P33C_FLASH_SIZE_KB      256U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        64U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK512MP608__)
+        #define P33C_FLASH_SIZE_KB      512U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        64U  // Data RAM size in kB
+    #endif
 
     #define P33C_UART_COUNT             3U  // Number of UART modules
     #define P33C_CANFD_COUNT            2U  // Number of CAN FD modules
@@ -1947,6 +2389,15 @@
     #define __P33SMPS_CK608__           // Device family ID with peripheral set and pin-count code
     #define __P33SMPS_OCTANSP__         // Device family name
     #define __P33SMPS_PINCOUNT__      100U // Number of device pins
+
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CK256MPT608__)
+        #define P33C_FLASH_SIZE_KB      256U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        64U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK512MPT608__)
+        #define P33C_FLASH_SIZE_KB      512U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        64U  // Data RAM size in kB
+    #endif
 
     #define P33C_UART_COUNT             3U  // Number of UART modules
     #define P33C_CANFD_COUNT            2U  // Number of CAN FD modules
@@ -1987,6 +2438,18 @@
     #define __P33SMPS_SAGITTAPP__       // Device family name
     #define __P33SMPS_PINCOUNT__        48U // Number of device pins
 
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CK256MP405__)
+        #define P33C_FLASH_SIZE_KB      256U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        128U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK512MP405__)
+        #define P33C_FLASH_SIZE_KB      512U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        128U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK1024MP405__)
+        #define P33C_FLASH_SIZE_KB      1024U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        128U  // Data RAM size in kB
+    #endif
+
     #define P33C_UART_COUNT             3U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
     #define P33C_SENT_COUNT             2U  // Number of SENT modules
@@ -2020,6 +2483,18 @@
     #define __P33SMPS_CK406__           // Device family ID with peripheral set and pin-count code
     #define __P33SMPS_SAGITTAPP__       // Device family name
     #define __P33SMPS_PINCOUNT__        64U // Number of device pins
+
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CK256MP406__)
+        #define P33C_FLASH_SIZE_KB      256U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        128U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK512MP406__)
+        #define P33C_FLASH_SIZE_KB      512U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        128U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK1024MP406__)
+        #define P33C_FLASH_SIZE_KB      1024U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        128U  // Data RAM size in kB
+    #endif
 
     #define P33C_UART_COUNT             3U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
@@ -2055,6 +2530,18 @@
     #define __P33SMPS_SAGITTAPP__       // Device family name
     #define __P33SMPS_PINCOUNT__        80U // Number of device pins
 
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CK256MP408__)
+        #define P33C_FLASH_SIZE_KB      256U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        128U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK512MP408__)
+        #define P33C_FLASH_SIZE_KB      512U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        128U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK1024MP408__)
+        #define P33C_FLASH_SIZE_KB      1024U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        128U  // Data RAM size in kB
+    #endif
+
     #define P33C_UART_COUNT             3U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
     #define P33C_SENT_COUNT             2U  // Number of SENT modules
@@ -2088,6 +2575,18 @@
     #define __P33SMPS_CK410__           // Device family ID with peripheral set and pin-count code
     #define __P33SMPS_SAGITTAPP__       // Device family name
     #define __P33SMPS_PINCOUNT__        100U // Number of device pins
+
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CK256MP410__)
+        #define P33C_FLASH_SIZE_KB      256U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        128U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK512MP410__)
+        #define P33C_FLASH_SIZE_KB      512U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        128U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK1024MP410__)
+        #define P33C_FLASH_SIZE_KB      1024U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        128U  // Data RAM size in kB
+    #endif
 
     #define P33C_UART_COUNT             3U  // Number of UART modules
     #define P33C_CANFD_COUNT            0U  // Number of CAN FD modules
@@ -2127,6 +2626,18 @@
     #define __P33SMPS_SAGITTAPP__       // Device family name
     #define __P33SMPS_PINCOUNT__        48U // Number of device pins
 
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CK256MP705__)
+        #define P33C_FLASH_SIZE_KB      256U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        128U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK512MP705__)
+        #define P33C_FLASH_SIZE_KB      512U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        128U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK1024MP705__)
+        #define P33C_FLASH_SIZE_KB      1024U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        128U  // Data RAM size in kB
+    #endif
+
     #define P33C_UART_COUNT             3U  // Number of UART modules
     #define P33C_CANFD_COUNT            2U  // Number of CAN FD modules
     #define P33C_SENT_COUNT             2U  // Number of SENT modules
@@ -2160,6 +2671,18 @@
     #define __P33SMPS_CK706__           // Device family ID with peripheral set and pin-count code
     #define __P33SMPS_SAGITTAPP__       // Device family name
     #define __P33SMPS_PINCOUNT__        64U // Number of device pins
+
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CK256MP706__)
+        #define P33C_FLASH_SIZE_KB      256U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        128U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK512MP706__)
+        #define P33C_FLASH_SIZE_KB      512U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        128U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK1024MP706__)
+        #define P33C_FLASH_SIZE_KB      1024U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        128U  // Data RAM size in kB
+    #endif
 
     #define P33C_UART_COUNT             3U  // Number of UART modules
     #define P33C_CANFD_COUNT            2U  // Number of CAN FD modules
@@ -2195,6 +2718,18 @@
     #define __P33SMPS_SAGITTAPP__       // Device family name
     #define __P33SMPS_PINCOUNT__        80U // Number of device pins
 
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CK256MP708__)
+        #define P33C_FLASH_SIZE_KB      256U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        128U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK512MP708__)
+        #define P33C_FLASH_SIZE_KB      512U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        128U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK1024MP708__)
+        #define P33C_FLASH_SIZE_KB      1024U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        128U  // Data RAM size in kB
+    #endif
+
     #define P33C_UART_COUNT             3U  // Number of UART modules
     #define P33C_CANFD_COUNT            2U  // Number of CAN FD modules
     #define P33C_SENT_COUNT             2U  // Number of SENT modules
@@ -2228,6 +2763,18 @@
     #define __P33SMPS_CK710__           // Device family ID with peripheral set and pin-count code
     #define __P33SMPS_SAGITTAPP__       // Device family name
     #define __P33SMPS_PINCOUNT__        100U // Number of device pins
+
+    // Program Flash and Data RAM sizes in kB (selected by device part number)
+    #if defined (__dsPIC33CK256MP710__)
+        #define P33C_FLASH_SIZE_KB      256U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        128U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK512MP710__)
+        #define P33C_FLASH_SIZE_KB      512U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        128U  // Data RAM size in kB
+    #elif defined (__dsPIC33CK1024MP710__)
+        #define P33C_FLASH_SIZE_KB      1024U  // Program Flash memory size in kB
+        #define P33C_RAM_SIZE_KB        128U  // Data RAM size in kB
+    #endif
 
     #define P33C_UART_COUNT             3U  // Number of UART modules
     #define P33C_CANFD_COUNT            2U  // Number of CAN FD modules
