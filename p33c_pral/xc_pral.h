@@ -58,34 +58,35 @@
 #if defined (__P33SMPS_CK__) || defined (__P33SMPS_CH__)
 
     // List of helper modules
-    #include "./exth/p33c_gpio.h"      /// include generic GPIO data type declaration header file
-    #include "./exth/p33c_fmgr.h"      ///< include Device System Frequencies helper module header file
-    #include "./exth/p33c_macros.h"    ///< include generic dsPIC33C CPU macros
-    #include "./exth/p33c_pinmap.h"    ///< include common device pin-out mapping header file
+    #include "./exth/p33c_gpio.h"       /// include generic GPIO data type declaration header file
+    #include "./exth/p33c_fmgr.h"       ///< include Device System Frequencies helper module header file
+    #include "./exth/p33c_macros.h"     ///< include generic dsPIC33C CPU macros
+    #include "./exth/p33c_pinmap.h"     ///< include common device pin-out mapping header file
 
     // List of peripheral abstraction modules
-    #include "./exth/p33c_aclk.h"      ///< include Auxiliary Clock module SFR abstraction header file
-    #include "./exth/p33c_adcregs.h"   ///< include Analog-To-Digital Converter module SFR type declaration header file
-    #include "./exth/p33c_adc.h"       ///< include Analog-To-Digital Converter module SFR abstraction header file
-    #include "./exth/p33c_adcan.h"     ///< include Analog-To-Digital Converter Input mappnig header file
-    #include "./exth/p33c_adcmp.h"     ///< include Analog-To-Digital Converter Digital Comparator SFR abstraction header file
-    #include "./exth/p33c_adfl.h"      ///< include Analog-To-Digital Converter Digital Filter SFR abstraction header file
-    #include "./exth/p33c_ccp.h"       ///< include Capture/Compare instance SFR abstraction header file
-    #include "./exth/p33c_clc.h"       ///< include Cofigurable Logic Cell module SFR abstraction header file
-    #include "./exth/p33c_crc.h"		    ///< include Cyclic Redundancy Check peripheral SFR abstraction header file
-    #include "./exth/p33c_dac.h"       ///< include Digital-to-Analog Converter module & instance SFR abstraction header file
-    #include "./exth/p33c_dma.h"       ///< include Direct Memory Access module & instance SFR abstraction header file
-    #include "./exth/p33c_dsp.h"       ///< include Digital Signal Processor configuration SFR abstraction header file
-    #include "./exth/p33c_port.h"      ///< include Device Port instance SFR abstraction header file
-    #include "./exth/p33c_i2c.h"       ///< include Inter-Integrated Circuit Bus (I2C) module SFR abstraction header file
-    #include "./exth/p33c_irq.h"       ///< include interrupt SFR abstraction header file
-    #include "./exth/p33c_mpuart.h"    ///< include Multi-Protocol UART SFR abstraction header file
-    #include "./exth/p33c_osc.h"       ///< include Oscillator module SFR abstraction header file
-    #include "./exth/p33c_pmd.h"       ///< include Peripheral Module Disable SFR abstraction header file
-    #include "./exth/p33c_pps.h"       ///< include Peripheral Pin Select SFR abstraction header file
-    #include "./exth/p33c_pwm.h"       ///< include high-speed PWM module & instance SFR abstraction header file
-    #include "./exth/p33c_refclk.h"    ///< include reference clock module SFR abstraction header file
-    #include "./exth/p33c_timer.h"     ///< include standard 16-bit timer module SFR abstraction header file
+    #include "./exth/p33c_aclk.h"       ///< include Auxiliary Clock module SFR abstraction header file
+    #include "./exth/p33c_adcregs.h"    ///< include Analog-To-Digital Converter module SFR type declaration header file
+    #include "./exth/p33c_adc.h"        ///< include Analog-To-Digital Converter module SFR abstraction header file
+    #include "./exth/p33c_adcan.h"      ///< include Analog-To-Digital Converter Input mappnig header file
+    #include "./exth/p33c_adcmp.h"      ///< include Analog-To-Digital Converter Digital Comparator SFR abstraction header file
+    #include "./exth/p33c_adfl.h"       ///< include Analog-To-Digital Converter Digital Filter SFR abstraction header file
+    #include "./exth/p33c_ccp.h"        ///< include Capture/Compare instance SFR abstraction header file
+    #include "./exth/p33c_clc.h"        ///< include Cofigurable Logic Cell module SFR abstraction header file
+    #include "./exth/p33c_crc.h"		///< include Cyclic Redundancy Check peripheral SFR abstraction header file
+    #include "./exth/p33c_dac.h"        ///< include Digital-to-Analog Converter module & instance SFR abstraction header file
+    #include "./exth/p33c_dma.h"        ///< include Direct Memory Access module & instance SFR abstraction header file
+    #include "./exth/p33c_dsp.h"        ///< include Digital Signal Processor configuration SFR abstraction header file
+    #include "./exth/p33c_port.h"       ///< include Device Port instance SFR abstraction header file
+    #include "./exth/p33c_i2c.h"        ///< include Inter-Integrated Circuit Bus (I2C) module SFR abstraction header file
+    #include "./exth/p33c_irq.h"        ///< include interrupt SFR abstraction header file
+    #include "./exth/p33c_mpuart.h"     ///< include Multi-Protocol UART SFR abstraction header file
+    #include "./exth/p33c_nvm.h"        ///< include Nonvolatile Memory SFR abstraction header file
+    #include "./exth/p33c_osc.h"        ///< include Oscillator module SFR abstraction header file
+    #include "./exth/p33c_pmd.h"        ///< include Peripheral Module Disable SFR abstraction header file
+    #include "./exth/p33c_pps.h"        ///< include Peripheral Pin Select SFR abstraction header file
+    #include "./exth/p33c_pwm.h"        ///< include high-speed PWM module & instance SFR abstraction header file
+    #include "./exth/p33c_refclk.h"     ///< include reference clock module SFR abstraction header file
+    #include "./exth/p33c_timer.h"      ///< include standard 16-bit timer module SFR abstraction header file
 
     // List of peripherals only supported by devices with CAN
     #if (P33C_CANFD_COUNT != 0) // Hide file contents for devices without CAN
@@ -94,11 +95,11 @@
 
     // List of peripherals only supported by dual core devices (both, main and secondary cores)
     #if defined (__P33SMPS_CH__)
-      #include "./exth/p33c_msi.h"		///< include Main-Secondary Interface SFR abstraction header file
+      #include "./exth/p33c_msi.h"      ///< include Main-Secondary Interface SFR abstraction header file
     #endif
 
     // List of peripherals only supported by secondary cores of dual core devices
-    #if defined (__P33SMPS_CHS__)
+    #if defined (__P33SMPS_CH2__) || defined (__P33SMPS_CHS__)
       #include "./exth/p33c_pga.h"		///< include Programmable Gain Amplifier SFR abstraction header file
     #endif
 
