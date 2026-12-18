@@ -1,7 +1,10 @@
 {
+  "package-schema": 1,
   "name": "p33c_pral",
+  "category": "tdal",
   "label": "dsPIC33C Peripheral Register Abstraction Layer (PRAL)",
   "version": "2.0.0",
+  "min-app-version": "2.0.0",
   "family": "dsPIC33C",
   "subfamilies": [ "dsPIC33CK", "dsPIC33CH" ],
   "description": "Header-only SFR abstraction layer providing silicon-independent peripheral access for all dsPIC33CK (single-core) and dsPIC33CH (dual-core) Digital Signal Controllers. Self-adapting via conditional compilation based on the selected target device.",
@@ -11,22 +14,11 @@
   "root-directory": "p33c_pral",
   "include-paths": [ "." ],
   "repository": "https://github.com/areiter128/pstpl-p33c-tdal",
-  "repository-ignore": [
-    ".mchp-private/",
-    "_dox/",
-    "images/",
-    ".gitignore",
-    "README.md"
-  ],
-  "compiler-requirements": {
-    "toolchain": "XC-DSC",
-    "minimum-version": "3.10"
-  },
+  "compiler-requirements": { "toolchain": "XC-DSC", "minimum-version": "3.10" },
   "files": [
     { "path": "core_p33c.h" },
     { "path": "extint.h" },
     { "path": "xc_pral.h" },
-
     { "path": "exth/p33c_devices.h" },
     { "path": "exth/p33c_devices.inc" },
     { "path": "exth/p33c_macros.h" },
@@ -34,7 +26,6 @@
     { "path": "exth/p33c_pinmap.h" },
     { "path": "exth/p33c_fmgr.h" },
     { "path": "exth/p33c_fmgr-d.h" },
-
     { "path": "exth/p33c_aclk.h" },
     { "path": "exth/p33c_aclk-d.h" },
     { "path": "exth/p33c_adc.h" },
@@ -95,7 +86,6 @@
     { "path": "exth/p33c_spi-d.h" },
     { "path": "exth/p33c_timer.h" },
     { "path": "exth/p33c_timer-d.h" },
-
     { "path": "devices/p33c_pin_intrinsics.h" },
     { "path": "devices/p33c-ara-02.h" },
     { "path": "devices/p33c-ara-03.h" },
