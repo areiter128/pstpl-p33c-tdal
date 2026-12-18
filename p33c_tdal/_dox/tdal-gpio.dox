@@ -1,0 +1,206 @@
+/*----------------------------------------------------------------------------*/
+/* dsPIC33C TDAL: Device I/O Pin Information Class Documentation Index */
+/*----------------------------------------------------------------------------*/
+
+/**
+
+@defgroup   p33c-tdal-gpio Device I/O Pin Information Class (GPIO)
+@ingroup    p33c-tdal
+@brief      Device I/O Pin Information Class Documentation
+@details
+  The device pin information class provides detailed information about 
+  peripheral modules and their instances, which are connected by default 
+  (hard wired) to a device pin of dsPIC33CK and dsPIC33CH families of 
+  devices. This class can be used to directly access special function 
+  register sets of connected peripherals or to derive the connected 
+  peripheral instance and if a certain peripheral type is available 
+  at this device pin or not. Further information, such as the port and
+  pin index as well as the Remappable Pin ID are provided, wich can be 
+  used to initialize generic code segments to proprietary hardware 
+  abstraction layer declarations.
+
+  This base class is used to provide detailed information about each device
+  pin available on the recently selected target device. The pin definition 
+  file can be accessed by including the header file ´p33c_pinmap.h´ into 
+  the respective source code file. Pin identifiers use the common port pin 
+  name used in the device data sheet, such as PIN_RB4 for device port pin RB4.
+
+  <p><b>Examples</b></p>
+
+  <i><b>a) Pin Methods</b></i><br>
+  The following code example shows how a pin information class data object 
+  can be used to initialize the deivce pin RC8 as digital I/O:
+
+@code{.c}
+ 
+  PIN_RC8.Methods.Init(0, 0); // Initialize device pin RC8 as digital output with signal level LOW
+
+@endcode
+
+  <i><b>b) Pin Objects</b></i><br>
+  The following code example shows how a pin information class data object 
+  can be used to directly set the PWM Duty Cycle of the PWM instance, which is hard-wired to 
+  this device pin:
+
+@code{.c}
+ 
+  PIN_RB14.Objects.PG->PGxDC.value = 1250; // Set duty cycle of PWM generator to value 1250
+
+@endcode
+
+  <i><b>c) Pin Properties</b></i><br>
+  The following code example shows how a pin information class data object 
+  can be used to verify if an analog PDM DAC/Comparator peripheral instance is available 
+  or not:
+
+@code{.c}
+ 
+  if (PIN_RC2.Properties.DAC > 0) // Check if comparator is available at selected device pin
+  {
+    // Set comparator input selection of available PDM DAC/CMP unit to available multiplexer channel
+    IN_RC2.Objects.DAC->DACxCONL.bits.INSEL = PIN_RC2.Properties.CMPxIN; 
+  }
+
+@endcode
+
+  <i><b>d) Hardware Abstraction</b></i><br>
+  All pin declarations are constants at compile time and, thus, can be assigned to generic
+  expressions declared in hardware abstraction layer header files. The following example 
+  declares the generic macro MY_UART_RX used in code to configure and access the Receive pin 
+  of a UART peripheral instance. The declaration of this macro in a hardware abstraction 
+  header file is used to have a single point in the the firmware, which determines the 
+  assignment of the UART RxD signal to a specific target device pin:
+
+  Hardware Abstraction Layer Header File (e.g. hal.h):
+@code{.c}
+ 
+  #include "p33c_pinmap.h"
+
+  (...)
+
+  // hardware abstraction macro declaration
+  #define MY_UART_RX  PIN_RD10  // Assign signal RxD to target device pin RD10
+
+  (...)
+
+@endcode
+
+  Proprietary User Code:
+@code{.c}
+ 
+  #include "hal.h"
+
+  (...)
+
+    // Initialize RxD device pin 
+    MY_UART_RX.Methods.Init(1, 1); // Configure device pin as digital input
+    p33c_Pps_UnlockIO();           // Unlock Peripheral Pin Select multiplexer
+    p33c_Pps_MapInput(MY_UART_RX.Peroperties.RPid, PPSI_U1RX); // Map UART1 RxD Channel to selected device pin
+    p33c_Pps_LockIO();             // Lock Peripheral Pin Select multiplexer
+
+  (...)
+
+@endcode
+
+
+
+@note
+    The device pin information class only provides information about 
+    hard-wired peripherals. Any digital peripheral supporting Peripheral
+    Pin Select (PPS) must use the property RPid of the device pin 
+    information class to conenct peripherals to specific device pins.
+
+@see
+    - \ref p33c-tdal-pps Peripheral Pin Select Module (PPS)
+    - \ref p33c-tdal-port General Purpose Input/Output Port Module
+
+*/
+
+/*----------------------------------------------------------------------------*/
+/* Methods, Properties, Events and Templates */
+/*----------------------------------------------------------------------------*/
+
+// ------ MODULE ------
+/**
+
+@defgroup   p33c-tdal-gpio-class API Data Object
+@ingroup    p33c-tdal-gpio
+@brief      Device I/O Pin Information Class Data Object
+@details
+  This is the Device I/O Pin Information base class containing sub data structures
+  for 
+
+  - Properties
+  - Methods
+  - Objects
+
+@defgroup   p33c-tdal-gpio-class-properties Class Properties
+@ingroup    p33c-tdal-gpio
+@brief      Device I/O Pin Information Class I/O Pin Information (Constants)
+@details
+  The Device I/O Pin Information Class Properties data structure constains 
+
+    - port and pin IDs
+    - ID for internal peripheral pin select connections (RPid) 
+    - index of connected, hard-wired peripehral instances 
+  
+  The list of peripehrals listed in this nested data structure includes all hard-wired
+  peripherals available on the dsPIC33C product families. When a peripheral is not available,
+  its respective instance index is set to value `-1`. Peripheral instance index numbers 
+  follow the enumeration used in the device data sheet for the respective peripheral. 
+  Please be aware that some peripheral instance enumerations start with `1`, such as 
+  PWM generators, while other enumerations start with `0`, such as DMA channels. 
+
+@note
+  The information provided is constant and cannot be changed. Only pins which are available 
+  on the recently selected target device are supported. 
+
+@defgroup   p33c-tdal-gpio-class-methods Class Methods
+@ingroup    p33c-tdal-gpio
+@brief      Device I/O Pin Information Class Interface Functions
+@details
+  The Device I/O Pin Information Class Methods data structure contains a list of 
+  function pointers to functions for direct pin maipulation with direct access 
+  to port-pin register bits.
+
+  These functions can be used to 
+
+    - configure the device pin as digital input or output
+    - enable/disable analog functions
+    - set, clear or toggle the pin signal level
+    - enable/disable internal pull-up or pull down resistors
+    - enable/disable push-pull or open-drain configuration of the pin driver circuit
+  
+  All pin maipulation functions are incorporated as inline assembler macros. The execution
+  of these function calls is identical to hard coded instructions when the source code is 
+  compiled with optimization level -O1 or higher. 
+
+@note
+  The information provided is constant and cannot be changed. Only pins which are available 
+  on the recently selected target device are supported. 
+
+
+@defgroup   p33c-tdal-gpio-class-objects Class Objects
+@ingroup    p33c-tdal-gpio
+@brief      Device I/O Pin Information Class Objects
+@details 
+  The Device I/O Pin Information Class Objects data structure contains a list of 
+  pointers to Special Function Register start addresses to peripheral register sets
+  of connected, hard-wired peripheral instances. These pointers provide direct access
+  to register settings of the respective peripheral instances, eliminating the need
+  to identifying their respective instance instance or register set start address.
+  This approach is highly beneficial for the development of highly portable firmware,
+  which can be remapped to different hardware platforms by simply redefining their
+  pinout.
+
+@note
+  The information provided is constant and cannot be changed. Only pins which are available 
+  on the recently selected target device are supported. 
+
+*/
+
+// ----- INSTANCE -----
+/**
+
+*/
+

@@ -1,0 +1,93 @@
+/*----------------------------------------------------------------------------*/
+/* dsPIC33C TDAL: GPIO Port Interface Module Documentation Index */
+/*----------------------------------------------------------------------------*/
+
+/**
+
+@defgroup   p33c-tdal-port General Purpose Input/Output Port Module (PORT)
+@ingroup    p33c-tdal
+@brief      General Purpose Input/Output Port Special Function Register Abstraction Interface
+@details
+    Peripheral Module Special Function Register Abstraction Interface for the General Purpose Input/Output Port
+    control instances of dsPIC33CK and dsPIC33CH families of devices.
+
+<br>
+@section p33c-tdal-port-description General Purpose I/O Ports with Edge Detect
+
+---
+
+The general purpose I/O pins can be considered the simplest of peripherals. These I/O pins allow
+the dsPIC33/PIC24 microcontrollers to monitor and control other devices. To add flexibility and
+functionality to a device, some pins are multiplexed with alternate function(s). These functions
+depend on which peripheral features are on the device. In general, when a peripheral is
+functioning, that pin may not be used as a general purpose I/O pin.
+
+<b><u>dsPIC33CH Dual Core Devices:</u></b><br>
+The Main and Secondary core output functionality of the ports is defined by device-specific
+Configuration registers, FCFGPRA0 to FCFGPRE0. When these Configuration bits are
+maintained as ‘1’, the Main Core owns the pin (only the output function); when the bits are ‘0’, the
+ownership of that specific pin belongs to the Secondary core. The input function of the I/O is valid for both
+Main and Secondary cores. The Configuration registers, FCFGPRA0 to FCFGPRE0, do not have
+any control over the input function.
+
+Please refer to the specific device data sheet for more information.
+
+Following are some of the key features of the I/O Ports with Edge Detect module:
+- Individual output pin open-drain enable/disable
+- Individual input pin pull-up enable/disable
+- Monitor select inputs and generate interrupt on a mismatch condition
+- Operate during Sleep and Idle modes
+
+@note
+  This abstraction alyer module does not consider peripheral functions that 
+  might be multiplexed onto the I/O pin.
+
+@see
+  - @ref p33c-tdal-pps
+  - <a href="https://www.microchip.com/70005322" target="_blank">dsPIC33/PIC24 FRM, IO Ports with Edge Detect</a>
+
+*/
+
+/*----------------------------------------------------------------------------*/
+/* Methods, Properties, Events and Templates */
+/*----------------------------------------------------------------------------*/
+
+// ------ MODULE ------
+/**
+
+*/
+
+
+// ----- INSTANCE -----
+
+/**
+
+@defgroup   p33c-tdal-port-properties API Data Objects
+@ingroup    p33c-tdal-port
+@brief      General Purpose Input/Output Port Instance Data Object Properties
+
+@defgroup   p33c-tdal-port-methods API Functions
+@ingroup    p33c-tdal-port
+@brief      General Purpose Input/Output Port Interface Functions
+
+@defgroup   p33c-tdal-port-templates Configuration Templates
+@ingroup    p33c-tdal-port
+@brief      General Purpose Input/Output Port Instance Configuration Templates
+
+@defgroup   p33c-tdal-port-inheritance Inherited Data Objects
+@ingroup    p33c-tdal-port
+@brief      Inherited Data Objects of General Purpose Input/Output Port Instance
+@details
+  Special function register abstraction modules derive their data object content 
+  from the target device header file aligning them in complete peripheral register
+  set data structures in accordance to their respective, physical memory distribution. 
+  This section lists all data objects inherited from the target device header file.
+
+@note
+  Data structures inherited from target device header files are not part of this
+  documentation. Please refer to the target device data sheet and header file for
+  more details on inherited register data objects.
+
+
+*/
+

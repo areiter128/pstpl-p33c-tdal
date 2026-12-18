@@ -1,0 +1,83 @@
+/*----------------------------------------------------------------------------*/
+/* dsPIC33C TDAL: OPA Interface Module Documentation Index */
+/*----------------------------------------------------------------------------*/
+
+/**
+
+@defgroup   p33c-tdal-uart Universal Asynchronous Receiver Transmitter (UART)
+@ingroup    p33c-tdal
+@brief      Universal Asynchronous Receiver Transmitter Instance Special Function Register Abstraction Interface
+@details
+  Peripheral Module Special Function Register Abstraction Interface for the Universal Asynchronous 
+  Receiver Transmitter (UART) peripheral instances of dsPIC33CK and dsPIC33CH families of devices.
+
+<br>
+@section p33c-tdal-uart-description Multiprotocol Universal Asynchronous Receiver Transmitter (UART)
+
+---
+The Direct Memory Access (DMA) Controller is designed to service high-data-throughput
+peripherals operating on the SFR bus, allowing them to access data memory directly and eliminating 
+the need for CPU-intensive management. By allowing these data-intensive peripherals to share
+their own data path, the main data bus is also off-loaded, resulting in additional power savings.
+
+The DMA Controller has these features:
+
+- Multiple Independent and Independently-Programmable Channels
+- Concurrent Operation with the CPU (no DMA-caused Wait states)
+- DMA Bus Arbitration
+- Five Programmable Address Modes
+- Four Programmable Transfer Modes
+- Four Flexible Internal Data Transfer Modes
+- Byte or Word Support for Data Transfer
+- 16-Bit Source and Destination Address Register for Each Channel, Dynamically Updated and Reloadable
+- 16-Bit Transaction Count Register, Dynamically Updated and Reloadable
+- Upper and Lower Address Limit Registers
+- Counter Half-Full Level Interrupt
+- Software-Triggered Transfer
+- Null Write Mode for Symmetric Buffer Operations
+
+@see
+  - <a href="https://www.microchip.com/30009742" target="_blank">dsPIC33/PIC24 FRM, Multiprotocol Universal Asynchronous Receiver Transmitter (UART)</a>
+
+*/
+
+/*----------------------------------------------------------------------------*/
+/* Public Functions  (alphabetically ordered) */
+/*----------------------------------------------------------------------------*/
+
+// ------ MODULE ------
+/**
+*/
+
+// ----- INSTANCE -----
+/**
+
+@defgroup   p33c-tdal-uart-properties API Data Objects
+@ingroup    p33c-tdal-uart
+@brief      Universal Asynchronous Receiver Transmitter Peripheral Instance Data Object Properties
+
+@defgroup   p33c-tdal-uart-methods API Functions
+@ingroup    p33c-tdal-uart
+@brief      Universal Asynchronous Receiver Transmitter Peripheral Instance Interface Functions
+
+@defgroup   p33c-tdal-uart-templates Configuration Templates
+@ingroup    p33c-tdal-uart
+@brief      Universal Asynchronous Receiver Transmitter Peripheral Instance Configuration Templates
+
+@defgroup   p33c-tdal-uart-inheritance Inherited Data Objects
+@ingroup    p33c-tdal-uart
+@brief      Inherited Data Objects of niversal Asynchronous Receiver Transmitter Peripheral Module
+@details
+  Special function register abstraction modules derive their data object content 
+  from the target device header file aligning them in complete peripheral register
+  set data structures in accordance to their respective, physical memory distribution. 
+  This section lists all data objects inherited from the target device header file.
+
+@note
+  Data structures inherited from target device header files are not part of this
+  documentation. Please refer to the target device data sheet and header file for
+  more details on inherited register data objects.
+
+
+*/
+

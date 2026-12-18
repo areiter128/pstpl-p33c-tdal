@@ -1,0 +1,74 @@
+/*----------------------------------------------------------------------------*/
+/* dsPIC33C TDAL: CLC Interface Module Documentation Index */
+/*----------------------------------------------------------------------------*/
+
+/**
+
+@defgroup   p33c-tdal-clc-instance Configurable Logic Cell (CLC)
+@ingroup    p33c-tdal
+@brief      Configurable Logic Cell Instance Special Function Register Abstraction Interface
+@details
+  Peripheral Module Special Function Register Abstraction Interface for the Configurable Logic Cell (CLC) 
+  peripheral instances of dsPIC33CK and dsPIC33CH families of devices.
+
+<br>
+@section p33c-tdal-clc-description Configurable Logic Cell (CLC)
+
+---
+The Configurable Logic Cell (CLC) module allows the user to specify combinations of signals as
+inputs to a logic function, and to use the logic output to control other peripherals or I/O pins. This
+provides greater flexibility and potential in embedded designs, since the CLC module can operate
+outside the limitations of software execution, and supports a vast amount of output designs.
+
+The CLC consists of four main sections. First, the input data selection
+MUXes route input signals to the four data gates. Each of the four data
+gates can then select any of the 32 input signals to pass along to the logic functions. 
+The output of the logic function is then supplied to the internal logic and external pin,
+and can generate interrupts. The output of a CLC module can be routed to the input of another
+CLC module to create more complex logic functions.
+
+@see
+  - <a href="https://www.microchip.com/70005298" target="_blank">dsPIC33/PIC24 FRM, Configurable Logic Cell (CLC)</a>
+
+*/
+
+/*----------------------------------------------------------------------------*/
+/* Public Functions  (alphabetically ordered) */
+/*----------------------------------------------------------------------------*/
+
+// ------ MODULE ------
+/**
+*/
+
+// ----- INSTANCE -----
+/**
+
+@defgroup   p33c-tdal-clc-instance-properties API Data Objects
+@ingroup    p33c-tdal-clc-instance
+@brief      Configurable Logic Cell Peripheral Instance Data Object Properties
+
+@defgroup   p33c-tdal-clc-instance-methods API Functions
+@ingroup    p33c-tdal-clc-instance
+@brief      Configurable Logic Cell Peripheral Instance Interface Functions
+
+@defgroup   p33c-tdal-clc-instance-templates Configuration Templates
+@ingroup    p33c-tdal-clc-instance
+@brief      Configurable Logic Cell Peripheral Instance Configuration Templates
+
+@defgroup   p33c-tdal-clc-instance-inheritance Inherited Data Objects
+@ingroup    p33c-tdal-clc-instance
+@brief      Inherited Data Objects of Configurable Logic Cell Peripheral Module
+@details
+  Special function register abstraction modules derive their data object content 
+  from the target device header file aligning them in complete peripheral register
+  set data structures in accordance to their respective, physical memory distribution. 
+  This section lists all data objects inherited from the target device header file.
+
+@note
+  Data structures inherited from target device header files are not part of this
+  documentation. Please refer to the target device data sheet and header file for
+  more details on inherited register data objects.
+
+
+*/
+

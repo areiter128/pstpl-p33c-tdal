@@ -1,0 +1,22 @@
+/*----------------------------------------------------------------------------*/
+/* dsPIC33C TDAL: Device Identification Macros (Dev-ID) */
+/*----------------------------------------------------------------------------*/
+
+/**
+@page tdal-devices-list 
+@ingroup hide-content
+*/
+
+/**
+@defgroup   p33c-tdal-did Device Identification Macros (Dev-ID)
+@ingroup    p33c-tdal
+@brief      Provides device identification macros for target device-specific Special Function Register (SFR)
+            abstraction
+
+<br>
+@section p33c-tdal-did-description Table of dsPIC33C SMPS Devices Identification Macros
+
+---
+@copydoc tdal-devices-list
+
+*/

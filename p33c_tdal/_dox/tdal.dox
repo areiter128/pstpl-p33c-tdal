@@ -1,0 +1,14 @@
+/*----------------------------------------------------------------------------*/
+/* LIBRARY LAYER: TDAL Library Layer Documentation */
+/*----------------------------------------------------------------------------*/
+
+/**
+*/
+
+/**
+@defgroup   p33c-tdal Target Device Abstraction Layer (TDAL)
+@ingroup    common-layer 
+@brief      Provides abstracted (virtual) versions of peripheral-specific Special Function Register (SFR)
+            sets of specific peripherals
+@copydoc	tdal-devices-list
+*/

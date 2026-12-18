@@ -1,0 +1,119 @@
+/*----------------------------------------------------------------------------*/
+/* dsPIC33C TDAL: DAC Interface Module Documentation Index */
+/*----------------------------------------------------------------------------*/
+
+/**
+
+@defgroup p33c-tdal-pwm High-Resolution PWM Module (HRPWM)
+@ingroup  p33c-tdal
+@brief    High-Resolution PWM Peripheral Module Special Function Register Abstraction Driver
+@details
+  Peripheral Module Special Function Register Abstraction Driver for the High-Resolution
+  PWM Module with Fine Edge Placement (HRPWM) module of dsPIC33CK and dsPIC33CH families 
+  of devices.
+
+<br>
+@section p33c-tdal-pwm-description High-Resolution PWM Module (HRPWM)
+
+---
+  The High-Resolution PWM (HRPWM) module is a Pulse-Width Modulated (PWM) module to 
+  support both motor control and power supply applications. This flexible module 
+  provides features to support many types of Motor Control (MC) and Power Control (PC)
+  applications, including:
+
+  - AC-to-DC Converters
+  - DC-to-DC Converters
+  - AC and DC Motors: BLDC, PMSM, ACIM, SRM, etc.
+  - Inverters
+  - Battery Chargers
+  - Digital Lighting
+  - Power Factor Correction (PRI)
+
+  Due to pin limitations, only the larger pin count packages have all eight pairs 
+  of PWM outputs available. PWM4H and PWM4L are always available on Peripheral Pin
+  Select (PPS).
+
+@see
+  - <a href="https://www.microchip.com/70005320" target="_blank">dsPIC33/PIC24 FRM, High-Resolution PWM with Fine Edge Placement</a>
+
+
+*/
+
+/*----------------------------------------------------------------------------*/
+/* Public Functions  (alphabetically ordered) */
+/*----------------------------------------------------------------------------*/
+
+// ------ MODULE ------
+/**
+
+@defgroup   p33c-tdal-pwm-module PWM Module
+@ingroup    p33c-tdal-pwm
+@brief      High-Resolution PWM Peripheral Module Interface
+
+@defgroup   p33c-tdal-pwm-module-properties API Data Objects
+@ingroup    p33c-tdal-pwm-module
+@brief      High-Resolution PWM Peripheral Module Module Data Object Properties
+
+@defgroup   p33c-tdal-pwm-module-methods API Functions
+@ingroup    p33c-tdal-pwm-module
+@brief      High-Resolution PWM Peripheral Module Module Interface Functions
+
+@defgroup   p33c-tdal-pwm-module-templates Configuration Templates
+@ingroup    p33c-tdal-pwm-module
+@brief      High-Resolution PWM Peripheral Module Configuration Templates
+
+@defgroup   p33c-tdal-pwm-module-inheritance Inherited Data Objects
+@ingroup    p33c-tdal-pwm-module
+@brief      Inherited Data Objects of the High-Resolution PWM Peripheral Module Data Object
+@details
+  Special function register abstraction modules derive their data object content 
+  from the target device header file aligning them in complete peripheral register
+  set data structures in accordance to their respective, physical memory distribution. 
+  This section lists all data objects inherited from the target device header file.
+
+@note
+  Data structures inherited from target device header files are not part of this
+  documentation. Please refer to the target device data sheet and header file for
+  more details on inherited register data objects.
+
+*/
+
+// ----- INSTANCE -----
+/**
+
+@defgroup   p33c-tdal-pwm-instance PWM Generators
+@ingroup    p33c-tdal-pwm
+@brief      High-Resolution PWM Generator peripheral instance configuration and control register access interface
+
+@defgroup   p33c-tdal-pwm-instance-properties API Data Objects
+@ingroup    p33c-tdal-pwm-instance
+@brief      High-Resolution PWM Generator Peripheral Instance Data Object Properties
+
+@defgroup   p33c-tdal-pwm-instance-methods API Functions
+@ingroup    p33c-tdal-pwm-instance
+@brief      High-Resolution PWM Generator Peripheral Instance Interface Functions
+
+@defgroup   p33c-tdal-pwm-instance-constants Constants and Flags
+@ingroup    p33c-tdal-pwm-instance
+@brief      High-Resolution PWM Generator Peripheral Module Constants and Flags
+
+@defgroup   p33c-tdal-pwm-instance-templates Configuration Templates
+@ingroup    p33c-tdal-pwm-instance
+@brief      High-Resolution PWM Generator Peripheral Instance Configuration Templates
+
+@defgroup   p33c-tdal-pwm-instance-inheritance Inherited Data Objects
+@ingroup    p33c-tdal-pwm-instance
+@brief      Inherited Data Objects of the High-Resolution PWM Generator Peripheral Instance Data Object
+@details
+  Special function register abstraction modules derive their data object content 
+  from the target device header file aligning them in complete peripheral register
+  set data structures in accordance to their respective, physical memory distribution. 
+  This section lists all data objects inherited from the target device header file.
+
+@note
+  Data structures inherited from target device header files are not part of this
+  documentation. Please refer to the target device data sheet and header file for
+  more details on inherited register data objects.
+
+*/
+
