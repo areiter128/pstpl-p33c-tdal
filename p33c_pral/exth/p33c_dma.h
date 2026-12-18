@@ -325,7 +325,7 @@ static inline int p33c_DmaInstance_SetConfig(uint16_t dmaInstance, P33C_DMA_INST
  **********************************************************************************/
 static inline int p33c_DmaInstance_Enable(uint16_t dmaInstance)
 {
-    uint16_t _retval = 1;
+    int retval = 1;
     volatile P33C_DMA_INSTANCE_t* _dma;    
 
     // Check if addressed instance is within valid range
@@ -335,12 +335,12 @@ static inline int p33c_DmaInstance_Enable(uint16_t dmaInstance)
         _dma = p33c_DmaInstance_GetHandle(dmaInstance); 
 
         _dma->DMACHx.bits.CHEN = 1; // DMA CHEN: Module instance is enabled 
-        _retval = _dma->DMACHx.bits.CHEN; // Read register bit to verify success/failure
+        retval = _dma->DMACHx.bits.CHEN; // Read register bit to verify success/failure
     
     }
-    else { _retval = 0; } // Return error code when addressed instance is out-of-range
+    else { retval = 0; } // Return error code when addressed instance is out-of-range
      
-    return (_retval);
+    return (retval);
 }
 
 /*********************************************************************************
@@ -356,7 +356,7 @@ static inline int p33c_DmaInstance_Enable(uint16_t dmaInstance)
  **********************************************************************************/
 static inline int p33c_DmaInstance_Disable(uint16_t dmaInstance)
 {
-    uint16_t _retval = 1;
+    int retval = 1;
     volatile P33C_DMA_INSTANCE_t* _dma;
 
     // Check if addressed instance is within valid range
@@ -366,12 +366,12 @@ static inline int p33c_DmaInstance_Disable(uint16_t dmaInstance)
         _dma = p33c_DmaInstance_GetHandle(dmaInstance); 
 
         _dma->DMACHx.bits.CHEN = 0; // DMA CHEN: Module instance is disabled 
-        _retval -= _dma->DMACHx.bits.CHEN; // Read register bit to verify success/failure
+        retval -= _dma->DMACHx.bits.CHEN; // Read register bit to verify success/failure
         
     }
-    else { _retval = 0; } // Return error code when addressed instance is out-of-range
+    else { retval = 0; } // Return error code when addressed instance is out-of-range
      
-    return (_retval);
+    return (retval);
 }
 
 #endif /* End of P33C_DMA_SFR_INTERFACE_H */

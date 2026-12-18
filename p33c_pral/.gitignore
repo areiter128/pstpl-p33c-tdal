@@ -10,10 +10,6 @@
 *.obj
 *.elf
 
-# Development Directories
-tools/
-*.xlsm
-
 # Executables
 *.exe
 

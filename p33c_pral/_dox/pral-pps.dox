@@ -1,0 +1,91 @@
+/*----------------------------------------------------------------------------*/
+/* dsPIC33C PRAL: PPS Interface Module Documentation Index */
+/*----------------------------------------------------------------------------*/
+
+/**
+
+@defgroup   p33c-pral-pps Peripheral Pin Select Module (PPS)
+@ingroup    p33c-pral
+@brief
+    Peripheral Pin Select Module (PPS) Special Function Register Abstraction 
+    Interface of dsPIC33CK and dsPIC33CH families of devices. 
+
+@details
+    This module provides simplified API functions assigning remappable target 
+    device pins (marked with a RP index number) to a specific peripheral 
+    function, such as the transmit output (TxD) of a Universal Asynchronous 
+    Receiver/Transmitter (UART) or an external trigger event input (INT1).
+    Available function parameters are lsited in section @ref p33c-pral-pps-constants
+
+<br>
+@section p33c-pral-pps-decription Peripheral Pin Selesct (PPS)
+
+---
+    A major challenge in general purpose devices is
+    providing the largest possible set of peripheral features,
+    while minimizing the conflict of features on I/O pins.
+    The challenge is even greater on low pin count devices.
+    In an application where more than one peripheral
+    needs to be assigned to a single pin, inconvenient
+    work arounds in application code, or a complete
+    redesign, may be the only option.
+    Peripheral Pin Select configuration provides an alternative 
+    to these choices by enabling peripheral set
+    selection and placement on a wide range of I/O pins.
+    By increasing the pinout options available on a particular 
+    device, users can better tailor the device to their
+    entire application, rather than trimming the application
+    to fit the device.
+    The Peripheral Pin Select configuration feature
+    operates over a fixed subset of digital I/O pins. Users
+    may independently map the input and/or output of most
+    digital peripherals to any one of these I/O pins. Hardware 
+    safeguards are included that prevent accidental
+    or spurious changes to the peripheral mapping once it
+    has been established
+
+@see
+  - @ref p33c-pral-port
+  - <a href="https://www.microchip.com/70005322" target="_blank">dsPIC33/PIC24 FRM, IO Ports with Edge Detect</a>
+
+*/
+
+/*----------------------------------------------------------------------------*/
+/* Methods, Properties, Events and Templates */
+/*----------------------------------------------------------------------------*/
+
+// ------ MODULE ------
+/**
+
+@defgroup   p33c-pral-pps-methods API Functions
+@ingroup    p33c-pral-pps
+@brief      Peripheral Pin Select Module Interface Functions
+@details    Peripheral Pin Select Module configuration and control register access interface
+
+@defgroup   p33c-pral-pps-constants Constants and Flags
+@ingroup    p33c-pral-pps
+@brief      Peripheral Pin Select Module Register Access Macros and Periperhal Function IDs
+
+*/
+
+/**
+
+@defgroup   p33c-pral-pps-constants-input Input Assignment Values
+@ingroup    p33c-pral-pps-constants
+@brief      Peripheral Pin Select Module Input Source Register Declaration Macors
+
+@defgroup   p33c-pral-pps-constants-output Output Assignment Values
+@ingroup    p33c-pral-pps-constants
+@brief      Peripheral Pin Select Module Output Source Register Declaration Macros
+
+@defgroup   p33c-pral-pps-constants-constants Generic Constants
+@ingroup    p33c-pral-pps-constants
+@brief      Peripheral Pin Select Module Generic Macros
+
+*/
+
+// ----- INSTANCE -----
+/**
+
+*/
+

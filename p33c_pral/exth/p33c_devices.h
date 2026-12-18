@@ -2399,6 +2399,8 @@
         #define P33C_RAM_SIZE_KB        64U  // Data RAM size in kB
     #endif
 
+    #define P33C_HSM_SUPPORT            1U  // Device family name
+
     #define P33C_UART_COUNT             3U  // Number of UART modules
     #define P33C_CANFD_COUNT            2U  // Number of CAN FD modules
     #define P33C_SENT_COUNT             2U  // Number of SENT modules

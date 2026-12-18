@@ -1,0 +1,73 @@
+/*----------------------------------------------------------------------------*/
+/* dsPIC33C PRAL: TIMER Interface Module Documentation Index */
+/*----------------------------------------------------------------------------*/
+
+/**
+
+@defgroup   p33c-pral-timer Standard Timer Module (TMR)
+@ingroup    p33c-pral
+@brief      Standard Timer Special Function Register Abstraction Interface
+@details
+  Standard Timer (TMR) Special Function Register Abstraction Interface 
+  of dsPIC33CK and dsPIC33CH families of devices. 
+
+<br>
+@section p33c-pral-timer-description Standard Timer Module (TMR)
+
+---
+  The Timer module found in some dsPIC33/PIC24 family devices shares many features with a
+  classic Type A timer. There is typically a single Timer1 module implemented for each CPU core
+  present in a device. Timers are useful for generating accurate time-based periodic interrupt
+  events for software applications or real-time operating systems. Other uses include counting
+  external pulses or accurate timing measurement of external events by using the timer’s gate
+  feature.
+
+  The timers found in some dsPIC33/PIC24 family devices include the following features:
+
+  - Asynchronous and Synchronous Operation
+  - Software-Selectable Internal or External Clock Sources
+  - Programmable Interrupt Generation and Priority
+  - Gated External Pulse Counter
+  - Operation during Sleep mode
+  - Software Prescalers: 1:1, 1:8, 1:64 and 1:256
+
+  Timer1 does not support 32-bit mode.
+  The unique features of the Timer1 module allow it to be used for Real-Time Clock (RTC)
+  applications.
+
+@see
+  - @ref p33c-pral-osc
+  - <a href="https://www.microchip.com/70005279" target="_blank">dsPIC33/PIC24 FRM, Timer Module</a>
+
+*/
+
+/*----------------------------------------------------------------------------*/
+/* Methods, Properties, Events and Templates */
+/*----------------------------------------------------------------------------*/
+
+// ------ MODULE ------
+/**
+
+@defgroup   p33c-pral-timer-properties API Data Objects
+@ingroup    p33c-pral-timer
+@brief      Standard Timer Data Object Properties
+
+@defgroup   p33c-pral-timer-methods API Functions
+@ingroup    p33c-pral-timer
+@brief      Standard Timer Interface Functions
+
+@defgroup   p33c-pral-timer-templates Configuration Templates
+@ingroup    p33c-pral-timer
+@brief      Standard Timer Configuration Templates
+
+@defgroup   p33c-pral-timer-events Interrupt Templates
+@ingroup    p33c-pral-timer
+@brief      Standard Timer Interrupt Templates
+
+*/
+
+// ----- INSTANCE -----
+/**
+
+*/
+

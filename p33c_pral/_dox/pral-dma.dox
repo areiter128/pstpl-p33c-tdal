@@ -1,0 +1,149 @@
+/*----------------------------------------------------------------------------*/
+/* dsPIC33C PRAL: DMA Interface Module Documentation Index */
+/*----------------------------------------------------------------------------*/
+
+/**
+
+@defgroup   p33c-pral-dma Direct Memory Access (DMA) Controller
+@ingroup    p33c-pral
+@brief      Direct Memory Access Peripheral Instance Special Function Register Abstraction Interface
+@details
+  Peripheral Module Special Function Register Abstraction Interface for the Direct Memory Access 
+  instances (DMA) of dsPIC33CK and dsPIC33CH families of devices.
+
+<br>
+@section p33c-pral-dma-description Direct Memory Access (DMA) Controller
+
+---
+  The Direct Memory Access (DMA) Controller is
+designed to service high data throughput peripherals
+operating on the SFR bus, allowing them to access
+data memory directly and alleviating the need for
+CPU-intensive management. By allowing these
+data-intensive peripherals to share their own data path,
+the main data bus is also deloaded, resulting in
+additional power savings.
+The DMA Controller functions both as a peripheral and
+a direct extension of the CPU. It is located on the
+microcontroller data bus, between the CPU and
+DMA-enabled peripherals, with direct access to SRAM.
+This partitions the SFR bus into two buses, allowing the
+DMA Controller access to the DMA-capable peripherals
+located on the new DMA SFR bus. The controller serves
+as an Initiator device on the DMA SFR bus, controlling
+data flow from DMA-capable peripherals. 
+
+The controller also monitors CPU instruction processing directly, allowing it to be aware of when the CPU
+requires access to peripherals on the DMA bus and
+automatically relinquishing control to the CPU as
+needed. This increases the effective bandwidth for
+handling data without DMA operations, causing a
+processor Stall. This makes the controller essentially
+transparent to the user.
+
+The DMA Controller has these features:
+
+- Four Independently Programmable Channels
+- Concurrent Operation with the CPU (no DMA caused Wait states)
+- DMA Bus Arbitration
+- Five Programmable Address modes
+- Four Programmable Transfer modes
+- Four Flexible Internal Data Transfer modes
+- Byte or Word Support for Data Transfer
+- 16-Bit Source and Destination Address Register for each Channel, Dynamically Updated and Reloadable
+- 16-Bit Transaction Count Register, Dynamically Updated and Reloadable
+- Upper and Lower Address Limit Registers
+- Counter Half-Full Level Interrupt
+- Software Triggered Transfer
+- Null Write mode for Symmetric Buffer Operations
+
+@see
+  - <a href="https://www.microchip.com/30009742" target="_blank">dsPIC33/PIC24 FRM, Direct Memory Access Controller</a>
+
+*/
+
+
+/*----------------------------------------------------------------------------*/
+/* Public Functions  (alphabetically ordered) */
+/*----------------------------------------------------------------------------*/
+
+// ------ MODULE ------
+/**
+
+@defgroup   p33c-pral-dma-module DMA Module
+@ingroup    p33c-pral-dma
+@brief      Direct Memory Access Peripheral Module Interface
+
+@defgroup   p33c-pral-dma-module-properties API Data Object
+@ingroup    p33c-pral-dma-module
+@brief      Direct Memory Access Peripheral Instance Data Object Properties
+
+@defgroup   p33c-pral-dma-module-methods API Functions
+@ingroup    p33c-pral-dma-module
+@brief      Direct Memory Access Peripheral Instance Interface Functions
+
+@cond		HIDE_THIS
+@defgroup   p33c-pral-dma-module-constants Constants and Flags
+@ingroup    p33c-pral-dma-module
+@brief      Direct Memory Access Peripheral Module Constants and Flags
+@endcond
+
+@defgroup   p33c-pral-dma-module-templates Configuration Templates
+@ingroup    p33c-pral-dma-module
+@brief      Direct Memory Access Peripheral Instance Configuration Templates
+
+@defgroup   p33c-pral-dma-module-inheritance Inherited Data Objects
+@ingroup    p33c-pral-dma-module
+@brief      Inherited Data Objects of Direct Memory Access Peripheral Instances
+@details
+  Special function register abstraction modules derive their data object content 
+  from the target device header file aligning them in complete peripheral register
+  set data structures in accordance to their respective, physical memory distribution. 
+  This section lists all data objects inherited from the target device header file.
+
+@note
+  Data structures inherited from target device header files are not part of this
+  documentation. Please refer to the target device data sheet and header file for
+  more details on inherited register data objects.
+
+*/
+
+// ----- INSTANCE -----
+/**
+
+@defgroup   p33c-pral-dma-instance DMA Instances
+@ingroup    p33c-pral-dma
+@brief      Direct Memory Access peripheral instance configuration and control register access interface
+
+@defgroup   p33c-pral-dma-instance-properties API Data Object
+@ingroup    p33c-pral-dma-instance
+@brief      Direct Memory Access Peripheral Instance Data Object Properties
+
+@defgroup   p33c-pral-dma-instance-methods API Functions
+@ingroup    p33c-pral-dma-instance
+@brief      Direct Memory Access Peripheral Instance Interface Functions
+
+@defgroup   p33c-pral-dma-instance-constants Constants and Flags
+@ingroup    p33c-pral-dma-instance
+@brief      Direct Memory Access Peripheral Instance Constants and Flags
+
+@defgroup   p33c-pral-dma-instance-templates Configuration Templates
+@ingroup    p33c-pral-dma-instance
+@brief      Direct Memory Access Peripheral Instance Configuration Templates
+
+@defgroup   p33c-pral-dma-instance-inheritance Inherited Data Objects
+@ingroup    p33c-pral-dma-instance
+@brief      Inherited Data Objects of Direct Memory Access Peripheral Instances
+@details
+  Special function register abstraction modules derive their data object content 
+  from the target device header file aligning them in complete peripheral register
+  set data structures in accordance to their respective, physical memory distribution. 
+  This section lists all data objects inherited from the target device header file.
+
+@note
+  Data structures inherited from target device header files are not part of this
+  documentation. Please refer to the target device data sheet and header file for
+  more details on inherited register data objects.
+
+*/
+

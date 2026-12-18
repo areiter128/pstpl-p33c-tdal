@@ -1,0 +1,90 @@
+/*----------------------------------------------------------------------------*/
+/* dsPIC33C PRAL: DSP Interface Module Documentation Index */
+/*----------------------------------------------------------------------------*/
+
+/**
+
+@defgroup   p33c-pral-dsp Digital Signal Processor Module (DSP)
+@ingroup    p33c-pral
+@brief      Digital Signal Processor Special Function Register Abstraction Interface
+@details
+    Peripheral Module Special Function Register Abstraction Interface for the Digital Signal Processor (DSP)
+    of dsPIC33CK and dsPIC33CH families of devices.
+
+<br>
+@section p33c-pral-dsp-description Digital Signal Processor (DSP) Module
+
+---
+The DSP engine is a block of hardware that is fed data from the W register array, but contains its
+own specialized result registers. The DSP engine is driven from the same instruction decoder
+that directs the MCU ALU. In addition, all operand Extended Addresses (EAs) are generated in
+the W register array. Concurrent operation with MCU instruction flow is not possible, though both
+the MCU ALU and DSP engine resources can be shared by all instructions in the instruction set.
+
+The DSP engine consists of the following components:
+
+- High-speed, 17-bit by 17-bit multiplier
+- Barrel shifter
+- 40-bit adder/subtracter
+- Two target Accumulator registers
+- Rounding logic with selectable modes
+- Saturation logic with selectable modes Data input to the DSP engine is derived from one of the following sources:
+- Directly from the W array (registers: W4, W5, W6 or W7) for dual source operand DSP 
+  instructions. Data values for the W4, W5, W6 and W7 registers are pre-fetched via the 
+  X and Y memory data buses.
+- From the X memory data bus for all other DSP instructions.
+  Data output from the DSP engine is written to one of the following destinations:
+- The target accumulator, as defined by the DSP instruction being executed.
+- The X memory data bus to any location in the data memory address space.
+  The DSP engine can perform inherent accumulator-to-accumulator operations that require no
+  additional data.
+
+The MCU shift and multiply instructions use the DSP engine hardware to obtain their results. The
+X memory data bus is used for data reads and writes in these operations.
+
+@see
+  - <a href="https://www.microchip.com/70005158" target="_blank">dsPIC33/PIC24 FRM, Enhanced CPU</a>
+
+
+*/
+
+/*----------------------------------------------------------------------------*/
+/* Methods, Properties, Events and Templates */
+/*----------------------------------------------------------------------------*/
+
+// ------ MODULE ------
+/**
+
+@defgroup   p33c-pral-dsp-properties API Data Objects
+@ingroup    p33c-pral-dsp
+@brief      Digital Signal Processor Module Data Object Properties
+
+@defgroup   p33c-pral-dsp-methods API Functions
+@ingroup    p33c-pral-dsp
+@brief      Digital Signal Processor Module Interface Functions
+
+@defgroup   p33c-pral-dsp-templates Configuration Templates
+@ingroup    p33c-pral-dsp
+@brief      Digital Signal Processor Module Configuration Templates
+
+@defgroup   p33c-pral-dsp-inheritance Inherited Data Objects
+@ingroup    p33c-pral-dsp
+@brief      Inherited Data Objects of Digital Signal Processor Module
+@details
+  Special function register abstraction modules derive their data object content 
+  from the target device header file aligning them in complete peripheral register
+  set data structures in accordance to their respective, physical memory distribution. 
+  This section lists all data objects inherited from the target device header file.
+
+@note
+  Data structures inherited from target device header files are not part of this
+  documentation. Please refer to the target device data sheet and header file for
+  more details on inherited register data objects.
+
+*/
+
+// ----- INSTANCE -----
+/**
+
+*/
+

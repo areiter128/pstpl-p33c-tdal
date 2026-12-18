@@ -1,0 +1,154 @@
+/*----------------------------------------------------------------------------*/
+/* dsPIC33C PRAL: DAC Interface Module Documentation Index */
+/*----------------------------------------------------------------------------*/
+
+/**
+
+@defgroup   p33c-pral-dac Digital-To-Analog Converter Module (DAC)
+@ingroup    p33c-pral
+@brief      Digital-To-Analog Converter Peripheral Module Special Function Register Abstraction Interface
+@details
+    Peripheral Module Special Function Register Abstraction Interface for the High-Speed Analog
+    Comparator with Pulse Density Modulation DAC modules (DAC) of dsPIC33CK and dsPIC33CH 
+    families of devices.
+
+<br>
+@section p33c-pral-dac-description High-Speed Analog Comparator with Slope Compensation DAC (DAC)
+
+---
+  The high-speed analog comparator module provides a
+  method to monitor voltage, current and other critical
+  signals in a power conversion application that may be
+  too fast for the CPU and ADC to capture. There are a
+  total of up to three comparator modules. The analog comparator
+  module can be used to implement Peak Current mode
+  control, Critical Conduction mode (variable frequency)
+  and Hysteretic Control mode.
+
+  The high-speed analog comparator module is
+  comprised of a high-speed comparator, Pulse Density
+  Modulation (PDM) DAC and a slope compensation unit.
+  The slope compensation unit provides a user-defined
+  slope which can be used to alter the DAC output. This
+  feature is useful in applications, such as Peak Current
+  mode control, where slope compensation is required to
+  maintain the stability of the power supply. The user
+  simply specifies the direction and rate of change for the
+  slope compensation and the output of the DAC is
+  modified accordingly.
+
+  The DAC consists of a PDM unit, followed by a digitally
+  controlled multiphase RC filter. The PDM unit uses a
+  phase accumulator circuit to generate an output stream
+  of pulses. The density of the pulse stream is proportional
+  to the input data value, relative to the maximum value
+  supported by the bit width of the accumulator. The output
+  pulse density is representative of the desired output voltage. The pulse stream is filtered with an RC filter to yield
+  an analog voltage. The output of the DAC is connected to
+  the negative input of the comparator. The positive input of
+  the comparator can be selected using a MUX from any of
+  the input pins. The comparator provides a high-speed
+  operation with a typical delay of 15 ns. 
+  The output of the comparator is processed by the pulse
+  stretcher and the digital filter blocks, which prevent
+  comparator response to unintended fast transients in
+  the inputs. 
+
+  The DAC module can be operated in one of three modes: 
+
+  - Slope Generation mode
+  - Hysteretic mode 
+  - Triangle Wave mode. 
+
+  Each of these modes can be used in a variety of
+  power supply applications.
+
+@note
+  The DACOUT1 pin can only be associated with a single DAC output at any given
+  time. If more than one DACOEN bit is set,
+  the DACOUT1 pin will be a combination of
+  the signals
+
+@see
+  - <a href="https://www.microchip.com/70005280" target="_blank">dsPIC33C/PIC24 FRM, High-Speed Analog Comparator with Slope Compensation DAC</a>
+
+*/
+
+/*----------------------------------------------------------------------------*/
+/* Public Functions  (alphabetically ordered) */
+/*----------------------------------------------------------------------------*/
+/**
+
+// ------ MODULE ------
+
+@defgroup   p33c-pral-dac-module DAC Module
+@ingroup    p33c-pral-dac
+@brief      Digital-to-Analog Converter Peripheral Module Interface
+
+@defgroup   p33c-pral-dac-module-properties API Data Objects
+@ingroup    p33c-pral-dac-module
+@brief      Digital-to-Analog Converter Peripheral Module Data Object Properties
+
+@defgroup   p33c-pral-dac-module-methods API Functions
+@ingroup    p33c-pral-dac-module
+@brief      Digital-to-Analog Converter Peripheral Module Interface Functions
+
+@defgroup   p33c-pral-dac-module-templates Configuration Templates
+@ingroup    p33c-pral-dac-module
+@brief      Digital-to-Analog Converter Peripheral Module Configuration Templates
+
+@defgroup   p33c-pral-dac-module-inheritance Inherited Data Objects
+@ingroup    p33c-pral-dac-module
+@brief      Inherited Data Objects of Digital-to-Analog Converter Peripheral Module
+@details
+  Special function register abstraction modules derive their data object content 
+  from the target device header file aligning them in complete peripheral register
+  set data structures in accordance to their respective, physical memory distribution. 
+  This section lists all data objects inherited from the target device header file.
+
+@note
+  Data structures inherited from target device header files are not part of this
+  documentation. Please refer to the target device data sheet and header file for
+  more details on inherited register data objects.
+
+
+// ----- INSTANCE -----
+
+@defgroup   p33c-pral-dac-instance DAC Instances
+@ingroup    p33c-pral-dac
+@brief      Digital-to-Analog Converter peripheral instance configuration and control register access interface
+
+@defgroup   p33c-pral-dac-instance-properties API Data Objects
+@ingroup    p33c-pral-dac-instance
+@brief      Digital-to-Analog Converter Peripheral Instance Data Object Properties
+
+@defgroup   p33c-pral-dac-instance-methods API Functions
+@ingroup    p33c-pral-dac-instance
+@brief      Digital-to-Analog Converter Peripheral Instance Interface Functions
+
+@cond       HIDE_THIS
+@defgroup   p33c-pral-dac-instance-constants Constants and Flags
+@ingroup    p33c-pral-dac-instance
+@brief      Digital-to-Analog Converter Peripheral Instance Constants and Flags
+@endcond
+
+@defgroup   p33c-pral-dac-instance-templates Configuration Templates
+@ingroup    p33c-pral-dac-instance
+@brief      Digital-to-Analog Converter Peripheral Instance Configuration Templates
+
+@defgroup   p33c-pral-dac-instance-inheritance Inherited Data Objects
+@ingroup    p33c-pral-dac-instance
+@brief      Inherited Data Objects of Digital-to-Analog Converter Peripheral Instance
+@details
+  Special function register abstraction modules derive their data object content 
+  from the target device header file aligning them in complete peripheral register
+  set data structures in accordance to their respective, physical memory distribution. 
+  This section lists all data objects inherited from the target device header file.
+
+@note
+  Data structures inherited from target device header files are not part of this
+  documentation. Please refer to the target device data sheet and header file for
+  more details on inherited register data objects.
+
+*/
+

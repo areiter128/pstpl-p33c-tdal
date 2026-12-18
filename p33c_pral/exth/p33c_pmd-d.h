@@ -231,7 +231,7 @@
         PMD8_t PMD8;        ///< PMD8: PERIPHERAL MODULE DISABLE 8 CONTROL REGISTER LOW
         
 		#ifdef PMD9         // Address: FB4 (not present on all devices)
-        PMD8_t PMD9;        ///< PMD9: PERIPHERAL MODULE DISABLE 9 CONTROL REGISTER LOW
+        PMD9_t PMD9;        ///< PMD9: PERIPHERAL MODULE DISABLE 9 CONTROL REGISTER LOW
         #else
         unsigned  : 16;     ///< PMD9 may not implemented on every target device
 		#endif

@@ -1,0 +1,79 @@
+/*----------------------------------------------------------------------------*/
+/* dsPIC33C PRAL: SPI Interface Module Documentation Index */
+/*----------------------------------------------------------------------------*/
+
+/**
+
+@defgroup   p33c-pral-spi Serial Peripheral Interface (SPI)
+@ingroup    p33c-pral
+@brief      Serial Peripheral Interface Instance Special Function Register Abstraction Interface
+@details
+  Peripheral Module Special Function Register Abstraction Interface for the Serial Peripheral Interface (SPI)
+  peripheral instances of dsPIC33CK and dsPIC33CH families of devices.
+
+<br>
+@section p33c-pral-spi-description Serial Peripheral Interface (SPI)
+
+---
+The Serial Peripheral Interface (SPI) module is a synchronous serial interface useful for
+communicating with other peripheral or microcontroller devices. These peripheral devices can be
+serial EEPROMs, Shift registers, display drivers, Analog-to-Digital Converters and so on. The
+SPI module is compatible with Motorola SPI and Serial Input/Output Port (SIOP) interfaces.
+
+Depending on the device variant, the dsPIC33/PIC24 device families offer multiple SPI modules on
+a single device. These modules, which are designated as SPI1, SPI2 and so on, are functionally
+identical. Each SPI module includes an eight-word FIFO buffer and allows DMA bus connections.
+When using the SPI module with DMA, the FIFO operation can be disabled.
+
+The SPIx serial interface consists of the following four pins:
+- SDIx: Serial Data Input
+- SDOx: Serial Data Output
+- SCKx: Shift Clock Input or Output
+- SSx/FSYNCx: Active-Low Slave Select or Frame Synchronization I/O Pulse
+
+The SPIx module can be configured to operate with two, three or four pins. In 2-pin mode, neither
+the SDOx nor the SSx pin is used. In 3-pin mode, the SSx pin is not used.
+
+@see
+  - <a href="https://www.microchip.com/70005185a" target="_blank">dsPIC33/PIC24 FRM, Serial Peripheral Interface (SPI)</a>
+
+*/
+
+/*----------------------------------------------------------------------------*/
+/* Public Functions  (alphabetically ordered) */
+/*----------------------------------------------------------------------------*/
+
+// ------ MODULE ------
+/**
+*/
+
+// ----- INSTANCE -----
+/**
+
+@defgroup   p33c-pral-spi-properties API Data Objects
+@ingroup    p33c-pral-spi
+@brief      Serial Peripheral Interface Peripheral Instance Data Object Properties
+
+@defgroup   p33c-pral-spi-methods API Functions
+@ingroup    p33c-pral-spi
+@brief      Serial Peripheral Interface Peripheral Instance Interface Functions
+
+@defgroup   p33c-pral-spi-templates Configuration Templates
+@ingroup    p33c-pral-spi
+@brief      Serial Peripheral Interface Peripheral Instance Configuration Templates
+
+@defgroup   p33c-pral-spi-inheritance Inherited Data Objects
+@ingroup    p33c-pral-spi
+@brief      Inherited Data Objects of Serial Peripheral Interface Peripheral Module
+@details
+  Special function register abstraction modules derive their data object content 
+  from the target device header file aligning them in complete peripheral register
+  set data structures in accordance to their respective, physical memory distribution. 
+  This section lists all data objects inherited from the target device header file.
+@note
+  Data structures inherited from target device header files are not part of this
+  documentation. Please refer to the target device data sheet and header file for
+  more details on inherited register data objects.
+
+*/
+

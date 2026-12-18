@@ -67,7 +67,19 @@
   #define RP_PINNO_MAX 99U ///< End index of remappable device pins (RPx)
 #elif  defined (__P33SMPS_OCTANSP__)
   #undef  RP_PINNO_MAX
-  #define RP_PINNO_MAX 71U ///< End index of remappable device pins (RPx)
+  /* Fixed: was 71U, which silently breaks p33c_Pps_MapOutput()/MapInput()
+   * (and therefore any UART/SPI/etc. PPS remap) for pins RP72-RP79 on this
+   * device -- both p33c_Pps_MapOutput() and MapInput() return failure
+   * without writing anything when pinno > RP_PINNO_MAX and pinno is also
+   * below RPV_PINNO_MIN (176), which silently applies to RP72-79 with the
+   * old value. Confirmed via the device's own .PIC VirtualPin RPxx entries
+   * (dsPIC33CK512MPT608, and by extension dsPIC33CK256MPT608, the only two
+   * devices using this __P33SMPS_OCTANSP__ family macro) that valid RPx
+   * pins go up to RP79 -- this is what caused RD12(RP76)/RD15(RP79), used by
+   * VCP_TX/VCP_RX for the debug UART, to never actually get PPS-connected to
+   * any UART instance, despite every other part of the UART init/write code
+   * path executing and returning success. */
+  #define RP_PINNO_MAX 79U ///< End index of remappable device pins (RPx)
 #elif  defined (__P33SMPS_GEMINI__)
   #undef  RP_PINNO_MAX
   #define RP_PINNO_MAX 71U ///< End index of remappable device pins (RPx)

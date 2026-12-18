@@ -33,7 +33,7 @@ static const __attribute__((space(auto_psv))) P33C_OSC_MODULE_t oscDefaultConfig
     .OSCCON.bits.CF = 0,            // Clear Clock Fail Detect bit
     .OSCCON.bits.OSWEN = 0,         // Clear Oscillator Switch Enable bit
     .OSCCON.bits.CLKLOCK = 0,       // Clear Clock Lock Enable bit
-    .OSCCON.bits.NOSC = 0b001,      // Oscillator Selection: FRC + PLL
+    .OSCCON.bits.NOSC = OSCCON_OSC_FRCPLL, // Oscillator Selection: FRC + PLL
 
     .CLKDIV.bits.ROI = 0,           // Clear Doze Mode Recover On Interrupt bit
     .CLKDIV.bits.DOZE = 0b011,      // Set DOZE Mode Divider to 1:8 (default)
@@ -55,6 +55,91 @@ static const __attribute__((space(auto_psv))) P33C_OSC_MODULE_t oscDefaultConfig
     .OSCTUN.value = 0x0000          // TUN=0b000000
     #endif
 };
+
+static const __attribute__((space(auto_psv))) P33C_OSC_MODULE_t oscDefaultConfigExt8MHz = 
+{
+    .OSCCON.bits.CF = 0,            // Clear Clock Fail Detect bit
+    .OSCCON.bits.OSWEN = 0,         // Clear Oscillator Switch Enable bit
+    .OSCCON.bits.CLKLOCK = 0,       // Clear Clock Lock Enable bit
+    .OSCCON.bits.NOSC = OSCCON_OSC_PRIPLL, // Oscillator Selection: Primary Oscillator + PLL
+
+    .CLKDIV.bits.ROI = 0,           // Clear Doze Mode Recover On Interrupt bit
+    .CLKDIV.bits.DOZE = 0b011,      // Set DOZE Mode Divider to 1:8 (default)
+    .CLKDIV.bits.DOZEN = 0,         // Turn off DOZE Mode
+    .CLKDIV.bits.FRCDIV = 0b000,    // Set FRC Divider to 1:1
+    .CLKDIV.bits.PLLPRE = 0b0001,   // Set PLL Pre-Divider to 1:1
+
+    #if defined (__P33SMPS_CK__) || defined (__P33SMPS_CHS__)
+    .PLLFBD.bits.PLLFBDIV = 100,    // PLLFBDIV=0b01100100
+    #elif defined (__P33SMPS_CHM__)
+    .PLLFBD.bits.PLLFBDIV =  90,    // PLLFBDIV=0b01011010
+    #endif
+    
+    .PLLDIV.bits.POST1DIV = 2,      // POST1DIV=0b100
+    .PLLDIV.bits.POST2DIV = 1,      // POST2DIV=0b001
+    .PLLDIV.bits.VCODIV   = 0b00,   // VCODIV=0b00 = FVCO/4 (to be used by ADC)
+
+    #if (!defined (__P33SMPS_CHS__)) // Hide register contents for secondary core devices
+    .OSCTUN.value = 0x0000          // TUN=0b000000
+    #endif
+};
+
+static const __attribute__((space(auto_psv))) P33C_OSC_MODULE_t oscDefaultConfigExt12MHz = 
+{
+    .OSCCON.bits.CF = 0,            // Clear Clock Fail Detect bit
+    .OSCCON.bits.OSWEN = 0,         // Clear Oscillator Switch Enable bit
+    .OSCCON.bits.CLKLOCK = 0,       // Clear Clock Lock Enable bit
+    .OSCCON.bits.NOSC = OSCCON_OSC_PRIPLL, // Oscillator Selection: Primary Oscillator + PLL
+
+    .CLKDIV.bits.ROI = 0,           // Clear Doze Mode Recover On Interrupt bit
+    .CLKDIV.bits.DOZE = 0b011,      // Set DOZE Mode Divider to 1:8 (default)
+    .CLKDIV.bits.DOZEN = 0,         // Turn off DOZE Mode
+    .CLKDIV.bits.FRCDIV = 0b000,    // Set FRC Divider to 1:1
+    .CLKDIV.bits.PLLPRE = 0b0001,   // Set PLL Pre-Divider to 1:2
+
+    #if defined (__P33SMPS_CK__) || defined (__P33SMPS_CHS__)
+    .PLLFBD.bits.PLLFBDIV = 100,    // PLLFBDIV=0b01100100
+    #elif defined (__P33SMPS_CHM__)
+    .PLLFBD.bits.PLLFBDIV =  90,    // PLLFBDIV=0b01011010
+    #endif
+    
+    .PLLDIV.bits.POST1DIV = 3,      // POST1DIV=0b011
+    .PLLDIV.bits.POST2DIV = 1,      // POST2DIV=0b001
+    .PLLDIV.bits.VCODIV   = 0b00,   // VCODIV=0b00 = FVCO/4 (to be used by ADC)
+
+    #if (!defined (__P33SMPS_CHS__)) // Hide register contents for secondary core devices
+    .OSCTUN.value = 0x0000          // TUN=0b000000
+    #endif
+};
+
+static const __attribute__((space(auto_psv))) P33C_OSC_MODULE_t oscDefaultConfigExt16MHz = 
+{
+    .OSCCON.bits.CF = 0,            // Clear Clock Fail Detect bit
+    .OSCCON.bits.OSWEN = 0,         // Clear Oscillator Switch Enable bit
+    .OSCCON.bits.CLKLOCK = 0,       // Clear Clock Lock Enable bit
+    .OSCCON.bits.NOSC = OSCCON_OSC_PRIPLL, // Oscillator Selection: Primary Oscillator + PLL
+
+    .CLKDIV.bits.ROI = 0,           // Clear Doze Mode Recover On Interrupt bit
+    .CLKDIV.bits.DOZE = 0b011,      // Set DOZE Mode Divider to 1:8 (default)
+    .CLKDIV.bits.DOZEN = 0,         // Turn off DOZE Mode
+    .CLKDIV.bits.FRCDIV = 0b000,    // Set FRC Divider to 1:1
+    .CLKDIV.bits.PLLPRE = 0b0010,   // Set PLL Pre-Divider to 1:2
+
+    #if defined (__P33SMPS_CK__) || defined (__P33SMPS_CHS__)
+    .PLLFBD.bits.PLLFBDIV = 100,    // PLLFBDIV=0b01100100
+    #elif defined (__P33SMPS_CHM__)
+    .PLLFBD.bits.PLLFBDIV =  90,    // PLLFBDIV=0b01011010
+    #endif
+    
+    .PLLDIV.bits.POST1DIV = 2,      // POST1DIV=0b100
+    .PLLDIV.bits.POST2DIV = 1,      // POST2DIV=0b001
+    .PLLDIV.bits.VCODIV   = 0b00,   // VCODIV=0b00 = FVCO/4 (to be used by ADC)
+
+    #if (!defined (__P33SMPS_CHS__)) // Hide register contents for secondary core devices
+    .OSCTUN.value = 0x0000          // TUN=0b000000
+    #endif
+};
+
 
 /* ============================================================================== */
 /* ============================================================================== */

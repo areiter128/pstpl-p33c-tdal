@@ -38,16 +38,16 @@
 #include "p33c_devices.h" // include dsPIC SMPS device identifier header file
 
 // Enumeration of oscillator property value
-enum OSCCON_xOSC_TYPE_e {
-    OSCCON_xOSC_FRC = 0b000, // Fast RC Oscillator, no PLL 
-    OSCCON_xOSC_FRCPLL = 0b001, // Fast RC Oscillator with PLL
-    OSCCON_xOSC_PRI = 0b010, // Primary Oscillator (EC, XT, HS), no PLL
-    OSCCON_xOSC_PRIPLL = 0b011, // Primary Oscillator (EC, XT, HS) with PLL
-    OSCCON_xOSC_LPRC = 0b101, // Low Power Oscillator for Idle/Sleep Mode
-    OSCCON_xOSC_BFRC = 0b110, // Backup Fast RC Oscillator
-    OSCCON_xOSC_FRCDIVN = 0b111 // Fast RC Oscillator with variable Divider
+enum OSCCON_OSC_TYPE_e {
+    OSCCON_OSC_FRC = 0b000, // Fast RC Oscillator, no PLL 
+    OSCCON_OSC_FRCPLL = 0b001, // Fast RC Oscillator with PLL
+    OSCCON_OSC_PRI = 0b010, // Primary Oscillator (EC, XT, HS), no PLL
+    OSCCON_OSC_PRIPLL = 0b011, // Primary Oscillator (EC, XT, HS) with PLL
+    OSCCON_OSC_LPRC = 0b101, // Low Power Oscillator for Idle/Sleep Mode
+    OSCCON_OSC_BFRC = 0b110, // Backup Fast RC Oscillator
+    OSCCON_OSC_FRCDIVN = 0b111 // Fast RC Oscillator with variable Divider
 }; // Oscillator Type Selection bits
-typedef enum OSCCON_xOSC_TYPE_e OSCCON_xOSC_TYPE_t; // Oscillator Type Selection bits data type
+typedef enum OSCCON_OSC_TYPE_e OSCCON_xOSC_TYPE_t; // Oscillator Type Selection bits data type
 
 /***********************************************************************************
  * @ingroup p33c-pral-fmgr-properties

@@ -1,0 +1,83 @@
+/*----------------------------------------------------------------------------*/
+/* dsPIC33C PRAL: Programmable Gain Amplifier Module Documentation Index */
+/*----------------------------------------------------------------------------*/
+
+/**
+
+@cond __P33SMPS_CHS__
+
+@defgroup   p33c-pral-pga Programmable Gain Amplifier Module (PGA)
+@ingroup    p33c-pral
+@brief      Programmable Gain Amplifier Peripheral Module Special Function Register Abstraction Interface
+@details
+    Peripheral Module Special Function Register Abstraction Interface for the General Purpose
+    Programmable Gain Amplifier (PGA) peripheral module of dsPIC33CK and dsPIC33CH families of devices.
+
+@see
+- <a href="https://www.microchip.com/DS70005146" target="_blank">dsPIC33/PIC24 FRM, Programmable Gain Amplifier (PGA)</a>  
+
+<br>
+@section p33c-pral-pga-description Programmable Gain Amplifier Module (PGA)
+
+---
+  The dsPIC33CH family of dual core devices have
+  three independent Programmable Gain Amplifier 
+  instances (PGA1, PGA2, PGA3). The PGA is an op 
+  amp-based, noninverting amplifier with user-programmable 
+  gains. The output of the PGA can be connected to a number 
+  of dedicated Sample-and-Hold inputs of the Analog-to-Digital
+  Converter and/or to the high-speed analog comparator
+  module. The PGA has four selectable gains and may be 
+  used as a ground referenced amplifier (singleended)
+  or used with an independent ground reference
+  point.
+  
+  Key features of the PGA module include:
+  • Single-Ended or Independent Ground Reference
+  • Selectable Gains: 4x, 8x, 16x and 32x
+  • High-Gain Bandwidth
+  • Rail-to-Rail Output Voltage
+  • Wide Input Voltage Range
+
+@endcond
+
+*/
+
+/*----------------------------------------------------------------------------*/
+/* Public Functions  (alphabetically ordered) */
+/*----------------------------------------------------------------------------*/
+
+// ------ MODULE ------
+/**
+
+*/ 
+
+// ----- INSTANCE -----
+/**
+
+@cond __P33SMPS_CHS__
+
+@defgroup   p33c-pral-pga PGA Instances
+@ingroup    p33c-pral-pga
+@brief      Programmable Gain Amplifier peripheral instance configuration and control register access interface
+
+@defgroup   p33c-pral-pga-properties API Data Object
+@ingroup    p33c-pral-pga
+@brief      Programmable Gain Amplifier Peripheral Instance Data Object Properties
+
+@defgroup   p33c-pral-pga-methods API Functions
+@ingroup    p33c-pral-pga
+@brief      Programmable Gain Amplifier Peripheral Instance Interface Functions
+
+@defgroup   p33c-pral-pga-templates Configuration Templates
+@ingroup    p33c-pral-pga
+@brief      Programmable Gain Amplifier Peripheral Instance Configuration Templates
+
+@defgroup   p33c-pral-pga-inheritance Inherited Data Objects
+@ingroup    p33c-pral-pga
+@brief      Inherited Data Objects of the Programmable Gain Amplifier Peripheral Instance Data Object
+
+@endcond
+
+*/
+
