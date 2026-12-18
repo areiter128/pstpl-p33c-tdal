@@ -3,7 +3,7 @@
   "name": "p33c_pral",
   "category": "tdal",
   "label": "dsPIC33C Peripheral Register Abstraction Layer (PRAL)",
-  "version": "2.0.0",
+  "version": "2.1.132",
   "min-app-version": "2.0.0",
   "family": "dsPIC33C",
   "subfamilies": [ "dsPIC33CK", "dsPIC33CH" ],
