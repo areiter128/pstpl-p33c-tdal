@@ -1,0 +1,37 @@
+{
+  "package-schema": 2,
+  "name": "p33c_tdal",
+  "category": "tdal",
+  "label": "dsPIC33C Target Device Abstraction Layer (TDAL)",
+  "version": "2.1.133",
+  "description": "Header-only SFR abstraction layer providing silicon-independent peripheral access for all dsPIC33CK (single-core) and dsPIC33CH (dual-core) Digital Signal Controllers. Self-adapting via conditional compilation based on the selected target device.",
+  "author": "M91406",
+  "copyright": "Microchip Technology Inc.",
+  "license": "Microchip proprietary (use exclusively with Microchip products)",
+  "repository": "https://github.com/areiter128/pstpl-p33c-tdal",
+  "repository-ignore": [ ".mchp-private/", "_dox/", "images/", ".github/", ".gitignore", "README.md" ],
+
+  "targets": {
+    "family": "dsPIC33C",
+    "devices": [
+      "dsPIC33CK*MP1??", "dsPIC33CK*MP2??", "dsPIC33CK*MP3??", "dsPIC33CK*MP4??", "dsPIC33CK*MP5??",
+      "dsPIC33CK*MP6??", "dsPIC33CK*MP7??", "dsPIC33CK*MPT6??",
+      "dsPIC33CH*MP2??", "dsPIC33CH*MP5??"
+    ]
+  },
+
+  "requirements": {
+    "app": ">=2.0.0",
+    "toolchain": { "name": "XC-DSC", "version": ">=3.10" }
+  },
+
+  "dependencies": [],
+
+  "library": {
+    "directory": "p33c_tdal",
+    "logical-folder": "PowerSmart/TDAL",
+    "include-paths": [ "." ]
+  },
+
+  "config-files": []
+}
