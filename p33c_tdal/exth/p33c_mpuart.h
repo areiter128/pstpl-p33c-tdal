@@ -1,6 +1,7 @@
 /**
  * @file    p33c_mpuart.h
  * @see     p33c_mpuart-d.h
+ * @brief   Multi-Protocol UART (UART) peripheral register access functions
  * @author  M91406
  */
 

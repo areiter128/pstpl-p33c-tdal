@@ -1,5 +1,6 @@
 /* 
  * @file    core_p33c.h
+ * @brief   dsPIC33C CPU core properties (word size, FPU presence) and compiler keywords
  * @author  M91406
  * @date    August 1, 2025, 12:45 PM
  */

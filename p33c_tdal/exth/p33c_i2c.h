@@ -1,6 +1,7 @@
 /**
  * @file    p33c_i2c.h
  * @see     p33c_i2c-d.h
+ * @brief   Inter-Integrated Circuit (I2C) peripheral register access functions
  * @author  A14426
  */
 

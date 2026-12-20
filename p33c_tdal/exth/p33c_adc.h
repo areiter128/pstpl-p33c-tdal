@@ -1,6 +1,6 @@
 /**
  * @file    p33c_adc.h
- * @see     p33c_adc-d.h, p33c_adc-f.h
+ * @see     p33c_adc-d.h
  * @brief   Analog-To-Digital Converter (ADC) peripheral register access functions
  * @author  M91406
  * @date    September 4, 2022

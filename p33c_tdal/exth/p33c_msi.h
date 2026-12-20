@@ -1,6 +1,7 @@
 /**
- * @file    p33c_msi.c
- * @see     p33c_msi.h
+ * @file    p33c_msi.h
+ * @see     p33c_msi-d.h
+ * @brief   Master Slave Interface (MSI) peripheral register access functions
  * @author  M15690
  * @date    Created on May 18, 2023, 1:21 PM
  */

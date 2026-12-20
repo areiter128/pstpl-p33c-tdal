@@ -1,6 +1,7 @@
 /**
  * @file    p33c_refclk.h
  * @see     p33c_refclk-d.h
+ * @brief   Reference Clock Output (REFCLK) peripheral register access functions
  * @author  M91406
  * @date    October 20, 2022
  */

@@ -1,6 +1,7 @@
 /**
  * @file    p33c_pwm.h
  * @see     p33c_pwm-d.h, p33c_pwm-f.h
+ * @brief   High-Resolution PWM peripheral register access functions
  * @author  M91406
  */
 

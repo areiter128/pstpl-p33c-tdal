@@ -20,7 +20,7 @@
  */
 
 /**
- * @file   dspic33c_mcal.h
+ * @file   p33c_mcal.h
  * @author M91406
  * @brief  dsPIC33C product family configuration header file
  */

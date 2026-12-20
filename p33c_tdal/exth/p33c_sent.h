@@ -1,6 +1,7 @@
 /**
  * @file    p33c_sent.h
  * @see     p33c_sent-d.h
+ * @brief   Single-Edge Nibble Transmission (SENT) peripheral register access functions
  * @author  A69612
  */
 

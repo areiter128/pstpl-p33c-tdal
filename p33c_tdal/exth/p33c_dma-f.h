@@ -21,7 +21,7 @@
 
 /**
  * @file    p33c_dma-f.h
- * @see	    p33c_p33c_dma.h, p33c_p33c_dma-d.h
+ * @see	    p33c_dma.h, p33c_dma-d.h
  * @brief   Direct Memory Access Driver Module peripheral register flag declarations
  * @author  M91406
  * @details

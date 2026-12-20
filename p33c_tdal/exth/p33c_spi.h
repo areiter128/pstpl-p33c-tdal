@@ -1,6 +1,7 @@
 /**
- * @file    p33c_spi.c
- * @see     p33c_spi.h
+ * @file    p33c_spi.h
+ * @see     p33c_spi-d.h
+ * @brief   Serial Peripheral Interface (SPI) peripheral register access functions
  * @author  A71596
  */
 

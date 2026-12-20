@@ -3,7 +3,7 @@
   "name": "p33c_tdal",
   "category": "tdal",
   "label": "dsPIC33C Target Device Abstraction Layer (TDAL)",
-  "version": "2.1.133",
+  "version": "2.1.134",
   "description": "Header-only SFR abstraction layer providing silicon-independent peripheral access for all dsPIC33CK (single-core) and dsPIC33CH (dual-core) Digital Signal Controllers. Self-adapting via conditional compilation based on the selected target device.",
   "author": "M91406",
   "copyright": "Microchip Technology Inc.",

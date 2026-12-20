@@ -1,6 +1,7 @@
 /**
  * @file    p33c_port.h
  * @see     p33c_port-d.h
+ * @brief   Device port (GPIO) peripheral register access functions
  * @author  M91406
  * @date    02/19/2018 10:27 AM
  */

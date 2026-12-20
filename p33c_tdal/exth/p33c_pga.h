@@ -1,6 +1,7 @@
 /**
  * @file    p33c_pga.h
  * @see     p33c_pga-d.h
+ * @brief   Programmable Gain Amplifier (PGA) peripheral register access functions
  * @author  M91406
  */
 
