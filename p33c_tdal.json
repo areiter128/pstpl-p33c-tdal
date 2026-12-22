@@ -3,7 +3,7 @@
   "name": "p33c_tdal",
   "category": "tdal",
   "label": "dsPIC33C Target Device Abstraction Layer (TDAL)",
-  "version": "2.1.134",
+  "version": "2.1.135",
   "description": "Header-only SFR abstraction layer providing silicon-independent peripheral access for all dsPIC33CK (single-core) and dsPIC33CH (dual-core) Digital Signal Controllers. Self-adapting via conditional compilation based on the selected target device.",
   "author": "M91406",
   "copyright": "Microchip Technology Inc.",
@@ -32,6 +32,8 @@
     "logical-folder": "PowerSmart/TDAL",
     "include-paths": [ "." ]
   },
+
+  "ui": { "directory": "ui", "info": "p33c_tdal.md" },
 
   "config-files": []
 }
